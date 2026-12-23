@@ -12,7 +12,6 @@ Aplicación web para **programar y controlar las audiencias** del Sistema Penal 
 |---|---|---|
 | ![Login](docs/img/login.png) | ![Agenda móvil](docs/img/agenda-movil.png) | ![Menú móvil](docs/img/menu-movil.png) |
 
-*(Capturas con datos de ejemplo.)*
 
 ## Qué hace
 - **Agenda semanal** con 39 tipos de audiencia del SPA, duración y quién preside cada una.
