@@ -1,6 +1,6 @@
-# SystemOPA · Agenda de audiencias del Sistema Penal Acusatorio (Panamá)
+# SystemOPA · Agenda de audiencias del Sistema Judicial Aurora (Panamá)
 
-Aplicación web para **programar y controlar las audiencias** del Sistema Penal Acusatorio (SPA): causas, jueces, auxiliares, salas, fiscales y defensores. Su función principal es el **validador anti-choques**: el sistema no deja agendar dos audiencias a la misma hora con la misma sala, el mismo juez, el mismo auxiliar, el mismo fiscal o el mismo defensor.
+Aplicación web para **programar y controlar las audiencias** del Sistema Judicial Aurora (SJA): causas, jueces, auxiliares, salas, fiscales y defensores. Su función principal es el **validador anti-choques**: el sistema no deja agendar dos audiencias a la misma hora con la misma sala, el mismo juez, el mismo auxiliar, el mismo fiscal o el mismo defensor.
 
 > Proyecto académico. No es un sistema oficial del Órgano Judicial de Panamá. Todos los datos de demostración son inventados.
 
@@ -14,7 +14,7 @@ Aplicación web para **programar y controlar las audiencias** del Sistema Penal 
 
 
 ## Qué hace
-- **Agenda semanal** con 39 tipos de audiencia del SPA, duración y quién preside cada una.
+- **Agenda semanal** con 39 tipos de audiencia del SJA, duración y quién preside cada una.
 - **Validación automática** de choques de sala, juez, auxiliar, fiscal y defensor, además de reglas del proceso (competencia del juez, cantidad de jueces, imparcialidad, intérprete, sala de jurados, causa cerrada, fechas pasadas).
 - **Asignación sugerida**: propone sala, juez y auxiliares libres.
 - Gestión de **causas, jueces y tribunales, auxiliares, salas, participantes, notificaciones y reportes**.

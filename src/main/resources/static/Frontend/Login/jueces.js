@@ -1,4 +1,4 @@
-// Jueces y tribunales: tipos de juez del SPA y quiénes los ocupan, con su carga de la semana.
+// Jueces y tribunales: tipos de juez del SJA y quiénes los ocupan, con su carga de la semana.
 let cat, jueces = [], carga = new Map();
 
 async function cargar() {
@@ -21,7 +21,7 @@ function dibujar(yo) {
     const distrito = $("districtFilter").value, soloActivos = $("onlyActive").checked;
     const visibles = jueces.filter(j => `${j.nombre} ${j.cedula}`.toLowerCase().includes(texto)
         && (!distrito || j.distritoJudicial === distrito) && (!soloActivos || j.estadoLaboral === "ACTIVO"));
-    $("subtitle").textContent = `${visibles.length} jueces en ${cat.tiposJuez.length} tipos de juez del SPA`;
+    $("subtitle").textContent = `${visibles.length} jueces en ${cat.tiposJuez.length} tipos de juez del SJA`;
     $("catalog").innerHTML = cat.tiposJuez.map(t => {
         const gente = visibles.filter(j => j.tipoJuez === t.codigo);
         return `<article class="card">

@@ -1,4 +1,4 @@
-// Auxiliares judiciales: cargos de la Oficina Judicial del SPA, sus funciones y el personal de cada uno.
+// Auxiliares judiciales: cargos de la Oficina Judicial del SJA, sus funciones y el personal de cada uno.
 let cat, auxiliares = [], carga = new Map();
 
 async function cargar() {

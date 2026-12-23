@@ -42,7 +42,7 @@ Si `debeCambiarClave` es `true` (clave temporal) el menú obliga a ir a `configu
 
 ## 3. Catálogos — `GET /api/catalogos`
 
-Un solo objeto con todo lo que el SPA define (se guarda en código; la base solo guarda los códigos):
+Un solo objeto con todo lo que el SJA define (se guarda en código; la base solo guarda los códigos):
 
 ```json
 {
@@ -113,7 +113,7 @@ Cuentas de acceso:
 
 `GET /api/salas?activas=true` (cualquier sesión) · `POST`, `PUT /api/salas/{id}`, `DELETE /api/salas/{id}` (gestión; 409 si tiene audiencias).
 ```json
-{ "id": 1, "codigo": "SA-101", "nombre": "Sala de Audiencias 101", "sede": "Edificio SPA, Ancón", "distritoJudicial": "PRIMERO",
+{ "id": 1, "codigo": "SA-101", "nombre": "Sala de Audiencias 101", "sede": "Edificio SJA, Ancón", "distritoJudicial": "PRIMERO",
   "tipo": "SALA_AUDIENCIA", "capacidad": 40, "videoconferencia": true, "activa": true }
 ```
 `codigo` es único (409 si se repite). Validaciones: código y nombre obligatorios, `tipo` del catálogo, capacidad 1–500.

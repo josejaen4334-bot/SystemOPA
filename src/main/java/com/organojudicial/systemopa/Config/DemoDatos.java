@@ -50,7 +50,7 @@ public final class DemoDatos {
         // Gestión
         l.add(p("1-234-567", "Patricia", "Jiménez", "ADMINISTRADOR", null, null, "Administradora del sistema", "Dirección de Tecnología", SPA1, null, "ACTIVO", "Patricia2024!"));
         l.add(p("3-567-890", "Roberto", "Herrera", "ADMINISTRADOR", null, null, "Administrador del sistema", "Dirección de Tecnología", SPA1, null, "ACTIVO", "Roberto2024!"));
-        l.add(p("8-444-111", "Marta", "Quintero", "COORDINADOR", null, null, "Coordinadora de la Unidad de Trámite", "Oficina Judicial del SPA", SPA1, null, "ACTIVO", CLAVE));
+        l.add(p("8-444-111", "Marta", "Quintero", "COORDINADOR", null, null, "Coordinadora de la Unidad de Trámite", "Oficina Judicial del SJA", SPA1, null, "ACTIVO", CLAVE));
         // Jueces de Garantías
         l.add(p("8-123-456", "María", "Rodríguez", "JUEZ", "JUEZ_GARANTIAS", null, "Jueza de Garantías", "Juzgado de Garantías 1", SPA1, null, "ACTIVO", "Maria2024!"));
         l.add(p("2-345-678", "Luis", "Castillo", "JUEZ", "JUEZ_GARANTIAS", null, "Juez de Garantías", "Juzgado de Garantías 2", SPA1, null, "ACTIVO", "LuisF2024!"));
@@ -60,7 +60,7 @@ public final class DemoDatos {
         // Tribunal de Juicio (dos tribunales de tres)
         String[][] tj = {{"8-555-201", "Alberto", "Samaniego"}, {"8-555-202", "Rosa", "Pinzón"}, {"8-555-203", "Héctor", "Araúz"},
                 {"8-555-204", "Lucía", "Batista"}, {"8-555-205", "Mario", "Delgado"}, {"8-555-206", "Teresa", "Villarreal"}};
-        for (String[] t : tj) l.add(p(t[0], t[1], t[2], "JUEZ", "TRIBUNAL_JUICIO", null, "Juez/a del Tribunal de Juicio", "Tribunal de Juicio del SPA", SPA1, null, "ACTIVO", CLAVE));
+        for (String[] t : tj) l.add(p(t[0], t[1], t[2], "JUEZ", "TRIBUNAL_JUICIO", null, "Juez/a del Tribunal de Juicio", "Tribunal de Juicio del SJA", SPA1, null, "ACTIVO", CLAVE));
         // Cumplimiento, Municipal, Comarcal
         l.add(p("8-555-301", "Víctor", "Mendieta", "JUEZ", "JUEZ_CUMPLIMIENTO", null, "Juez de Cumplimiento", "Juzgado de Cumplimiento 1", SPA1, null, "ACTIVO", CLAVE));
         l.add(p("8-555-302", "Irene", "Solís", "JUEZ", "JUEZ_CUMPLIMIENTO", null, "Jueza de Cumplimiento", "Juzgado de Cumplimiento 2", SPA1, null, "ACTIVO", CLAVE));
@@ -93,13 +93,13 @@ public final class DemoDatos {
         l.add(p("8-666-403", "Kenia", "Pérez", "AUXILIAR", null, "AGENTE_SEGURIDAD", "Agente de Seguridad", "Seguridad del Órgano Judicial", SPA1, null, "ACTIVO", CLAVE));
         l.add(p("8-666-501", "Leonor", "Chen", "AUXILIAR", null, "AUXILIAR_TESTIGOS_PERITOS", "Auxiliar de Atención de Testigos y Peritos", "Oficina Judicial — Testigos y Peritos", SPA1, null, "ACTIVO", CLAVE));
         l.add(p("8-666-601", "Manuel", "Ibarra", "AUXILIAR", null, "TECNICO_AUDIO_VIDEO", "Técnico de Audio, Video e Informática", "Unidad de Gestión Administrativa", SPA1, null, "ACTIVO", CLAVE));
-        l.add(p("8-666-701", "Nadia", "Brown", "AUXILIAR", null, "INTERPRETE", "Intérprete", "Oficina Judicial del SPA", SPA1, "Inglés, Español", "ACTIVO", CLAVE));
-        l.add(p("8-666-702", "Omar", "Santos", "AUXILIAR", null, "INTERPRETE", "Intérprete", "Oficina Judicial del SPA", SPA1, "Ngäbere, Español, Lengua de señas panameña", "ACTIVO", CLAVE));
+        l.add(p("8-666-701", "Nadia", "Brown", "AUXILIAR", null, "INTERPRETE", "Intérprete", "Oficina Judicial del SJA", SPA1, "Inglés, Español", "ACTIVO", CLAVE));
+        l.add(p("8-666-702", "Omar", "Santos", "AUXILIAR", null, "INTERPRETE", "Intérprete", "Oficina Judicial del SJA", SPA1, "Ngäbere, Español, Lengua de señas panameña", "ACTIVO", CLAVE));
         l.add(p("8-666-801", "Paola", "Smith", "AUXILIAR", null, "OFICIAL_MAYOR_ESCRIBIENTE", "Oficial Mayor", "Juzgado Comarcal de Guna Yala", SPA1, "Guna, Español", "ACTIVO", CLAVE));
         l.add(p("9-666-101", "Quirino", "Batista", "AUXILIAR", null, "AUXILIAR_SALA", "Auxiliar de Sala", "Oficina Judicial de Coclé", SPA2, null, "ACTIVO", CLAVE));
         l.add(p("9-666-401", "Rubén", "Cedeño", "AUXILIAR", null, "AGENTE_SEGURIDAD", "Agente de Seguridad", "Seguridad del Órgano Judicial", SPA2, null, "ACTIVO", CLAVE));
         // Cargos de la Oficina Judicial que NO asisten a audiencias (existen en el catálogo y se pueden registrar)
-        l.add(p("8-777-001", "Sandra", "Moreno", "AUXILIAR", null, "DIRECTOR_OFICINA_JUDICIAL", "Directora de la Oficina Judicial", "Oficina Judicial del SPA", SPA1, null, "ACTIVO", CLAVE));
+        l.add(p("8-777-001", "Sandra", "Moreno", "AUXILIAR", null, "DIRECTOR_OFICINA_JUDICIAL", "Directora de la Oficina Judicial", "Oficina Judicial del SJA", SPA1, null, "ACTIVO", CLAVE));
         l.add(p("8-777-002", "Tomás", "Vega", "AUXILIAR", null, "NOTIFICADOR_CCJ", "Notificador", "Centro de Comunicaciones Judiciales", SPA1, null, "ACTIVO", CLAVE));
         l.add(p("8-777-003", "Úrsula", "Mojica", "AUXILIAR", null, "AUXILIAR_ATENCION_PUBLICO", "Auxiliar de Atención al Público", "Oficina Judicial — Atención al Público", SPA1, null, "ACTIVO", CLAVE));
         l.add(p("8-777-004", "Víctor", "Gaitán", "AUXILIAR", null, "AUXILIAR_RECURSOS", "Auxiliar de Acciones y Recursos", "Oficina Judicial — Acciones y Recursos", SPA1, null, "ACTIVO", CLAVE));
@@ -127,12 +127,12 @@ public final class DemoDatos {
 
     private static List<SalaDemo> salasBase() {
         return List.of(
-                new SalaDemo("SA-101", "Sala de Audiencias 101", "Edificio del SPA, Ancón", SPA1, "SALA_AUDIENCIA", 40, true),
-                new SalaDemo("SA-102", "Sala de Audiencias 102", "Edificio del SPA, Ancón", SPA1, "SALA_AUDIENCIA", 40, true),
-                new SalaDemo("SA-103", "Sala de Audiencias 103", "Edificio del SPA, Ancón", SPA1, "SALA_AUDIENCIA", 30, false),
-                new SalaDemo("SJO-201", "Sala de Juicio Oral 201", "Edificio del SPA, Ancón", SPA1, "SALA_JUICIO_ORAL", 80, true),
-                new SalaDemo("SJ-301", "Sala de Jurados 301", "Edificio del SPA, Ancón", SPA1, "SALA_JURADOS", 120, true),
-                new SalaDemo("SAP-401", "Sala del Tribunal Superior de Apelaciones", "Edificio del SPA, Ancón", SPA1, "SALA_AUDIENCIA", 30, true),
+                new SalaDemo("SA-101", "Sala de Audiencias 101", "Edificio del SJA, Ancón", SPA1, "SALA_AUDIENCIA", 40, true),
+                new SalaDemo("SA-102", "Sala de Audiencias 102", "Edificio del SJA, Ancón", SPA1, "SALA_AUDIENCIA", 40, true),
+                new SalaDemo("SA-103", "Sala de Audiencias 103", "Edificio del SJA, Ancón", SPA1, "SALA_AUDIENCIA", 30, false),
+                new SalaDemo("SJO-201", "Sala de Juicio Oral 201", "Edificio del SJA, Ancón", SPA1, "SALA_JUICIO_ORAL", 80, true),
+                new SalaDemo("SJ-301", "Sala de Jurados 301", "Edificio del SJA, Ancón", SPA1, "SALA_JURADOS", 120, true),
+                new SalaDemo("SAP-401", "Sala del Tribunal Superior de Apelaciones", "Edificio del SJA, Ancón", SPA1, "SALA_AUDIENCIA", 30, true),
                 new SalaDemo("CO-101", "Sala de Audiencias de Coclé", "Palacio de Justicia, Penonomé", SPA2, "SALA_AUDIENCIA", 35, false));
     }
 
@@ -239,7 +239,7 @@ public final class DemoDatos {
         grupo(l, "8-813", 24, "AUXILIAR", null, "AGENTE_SEGURIDAD", "Agente de Seguridad", "Seguridad del Órgano Judicial", SPA1, null, 1);
         grupo(l, "8-814", 6, "AUXILIAR", null, "AUXILIAR_TESTIGOS_PERITOS", "Auxiliar de Atención de Testigos y Peritos", "Oficina Judicial — Testigos y Peritos", SPA1, null, 1);
         grupo(l, "8-815", 6, "AUXILIAR", null, "TECNICO_AUDIO_VIDEO", "Técnico de Audio, Video e Informática", "Unidad de Gestión Administrativa", SPA1, null, 1);
-        grupo(l, "8-816", 6, "AUXILIAR", null, "INTERPRETE", "Intérprete", "Oficina Judicial del SPA", SPA1, "Inglés, Español", 1);
+        grupo(l, "8-816", 6, "AUXILIAR", null, "INTERPRETE", "Intérprete", "Oficina Judicial del SJA", SPA1, "Inglés, Español", 1);
         grupo(l, "8-817", 10, "AUXILIAR", null, "AUXILIAR_CAUSAS", "Auxiliar de Causas", "Oficina Judicial — Sección de Causas", SPA1, null, 1);
         grupo(l, "4-801", 48, "FISCAL", null, null, "Fiscal de Circuito", "Fiscalía Regional de Panamá", SPA1, null, 3);
         grupo(l, "9-801", 48, "DEFENSOR", null, null, "Defensor/a Público/a", "Instituto de Defensoría de Oficio", SPA1, null, 3);
@@ -253,12 +253,12 @@ public final class DemoDatos {
     private static List<SalaDemo> salasMasivas() {
         List<SalaDemo> l = new ArrayList<>();
         for (int i = 4; i <= 15; i++) {
-            l.add(new SalaDemo("SA-" + (100 + i), "Sala de Audiencias " + (100 + i), "Edificio del SPA, Ancón", SPA1, "SALA_AUDIENCIA", 25 + (i % 4) * 5, i % 3 != 0));
+            l.add(new SalaDemo("SA-" + (100 + i), "Sala de Audiencias " + (100 + i), "Edificio del SJA, Ancón", SPA1, "SALA_AUDIENCIA", 25 + (i % 4) * 5, i % 3 != 0));
         }
-        l.add(new SalaDemo("SJO-202", "Sala de Juicio Oral 202", "Edificio del SPA, Ancón", SPA1, "SALA_JUICIO_ORAL", 80, true));
-        l.add(new SalaDemo("SJO-203", "Sala de Juicio Oral 203", "Edificio del SPA, Ancón", SPA1, "SALA_JUICIO_ORAL", 70, true));
-        l.add(new SalaDemo("SJ-302", "Sala de Jurados 302", "Edificio del SPA, Ancón", SPA1, "SALA_JURADOS", 100, true));
-        l.add(new SalaDemo("SAP-402", "Sala de Apelaciones 402", "Edificio del SPA, Ancón", SPA1, "SALA_AUDIENCIA", 30, true));
+        l.add(new SalaDemo("SJO-202", "Sala de Juicio Oral 202", "Edificio del SJA, Ancón", SPA1, "SALA_JUICIO_ORAL", 80, true));
+        l.add(new SalaDemo("SJO-203", "Sala de Juicio Oral 203", "Edificio del SJA, Ancón", SPA1, "SALA_JUICIO_ORAL", 70, true));
+        l.add(new SalaDemo("SJ-302", "Sala de Jurados 302", "Edificio del SJA, Ancón", SPA1, "SALA_JURADOS", 100, true));
+        l.add(new SalaDemo("SAP-402", "Sala de Apelaciones 402", "Edificio del SJA, Ancón", SPA1, "SALA_AUDIENCIA", 30, true));
         l.add(new SalaDemo("CO-102", "Sala de Audiencias 2 de Coclé", "Palacio de Justicia, Penonomé", SPA2, "SALA_AUDIENCIA", 30, false));
         l.add(new SalaDemo("CO-103", "Sala de Juicio Oral de Coclé", "Palacio de Justicia, Penonomé", SPA2, "SALA_JUICIO_ORAL", 50, true));
         return l;

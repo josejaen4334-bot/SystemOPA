@@ -142,7 +142,7 @@ function descargarCSV(nombre, filas) {
 }
 
 // ── Catálogos y directorio (los usan todas las vistas) ──────────
-// Catálogos del SPA: distritos, tipos de juez, tipos de auxiliar, tipos de audiencia, etc.
+// Catálogos del SJA: distritos, tipos de juez, tipos de auxiliar, tipos de audiencia, etc.
 // Se piden una sola vez por página.
 let _catalogos = null;
 const catalogos = () => (_catalogos ??= api("/api/catalogos"));
@@ -187,7 +187,7 @@ const MENU = [
     { id: "participantes", href: "participantes.html", icono: "👥", texto: "Participantes", roles: ["ADMINISTRADOR"] },
     { id: "notificaciones", href: "notificaciones.html", icono: "🔔", texto: "Notificaciones", roles: ROLES_GESTION },
     { id: "reportes", href: "reportes.html", icono: "📋", texto: "Reportes", roles: ROLES_GESTION },
-    { id: "guia", href: "guia.html", icono: "📖", texto: "Guía del SPA", roles: TODOS_LOS_ROLES },
+    { id: "guia", href: "guia.html", icono: "📖", texto: "Guía del SJA", roles: TODOS_LOS_ROLES },
     { id: "configuracion", href: "configuracion.html", icono: "⚙️", texto: "Configuración", roles: TODOS_LOS_ROLES }
 ];
 
@@ -199,8 +199,8 @@ function dibujarMenu() {
         <div class="sidebar-logo">
             <div class="sidebar-logo-icon"><img src="../../Imagenes/Logo/logoOPA.jpeg" height="36" width="36" alt="Logo"></div>
             <div>
-                <div class="sidebar-logo-title">Agenda SPA</div>
-                <div class="sidebar-logo-sub">Sistema Penal Acusatorio</div>
+                <div class="sidebar-logo-title">Agenda SJA</div>
+                <div class="sidebar-logo-sub">Sistema Judicial Aurora</div>
             </div>
         </div>
         <nav class="sidebar-nav">

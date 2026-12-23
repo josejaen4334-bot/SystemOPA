@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
-/** Catálogos del Sistema Penal Acusatorio: roles, jueces, auxiliares, audiencias, etapas, distritos... */
+/** Catálogos del Sistema Judicial Aurora: roles, jueces, auxiliares, audiencias, etapas, distritos... */
 @RestController
 public class CatalogoController {
 

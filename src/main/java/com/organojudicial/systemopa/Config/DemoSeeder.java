@@ -106,7 +106,7 @@ public class DemoSeeder implements ApplicationRunner {
                 p.setFechaHoraModificacion(LocalDateTime.now());
                 nuevos++;
             }
-            // Completa la clasificación del SPA en registros que venían de una versión anterior
+            // Completa la clasificación del SJA en registros que venían de una versión anterior
             if (p.getTipoJuez() == null && "JUEZ".equals(p.getRolSistema())) p.setTipoJuez(d.tipoJuez());
             if (p.getTipoAuxiliar() == null && "AUXILIAR".equals(p.getRolSistema())) p.setTipoAuxiliar(d.tipoAuxiliar());
             if (p.getDistritoJudicial() == null) p.setDistritoJudicial(d.distrito());

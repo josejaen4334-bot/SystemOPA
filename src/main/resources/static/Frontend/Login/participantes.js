@@ -1,4 +1,4 @@
-// Participantes: personal del SPA (/api/personal) y sus cuentas de acceso. Solo ADMINISTRADOR.
+// Participantes: personal del SJA (/api/personal) y sus cuentas de acceso. Solo ADMINISTRADOR.
 let personal = [];
 let cuentas = new Set();
 let cat = null;

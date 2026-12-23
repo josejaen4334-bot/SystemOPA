@@ -3,7 +3,7 @@ package com.organojudicial.systemopa.Model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
-/** Expediente (carpeta) del Sistema Penal Acusatorio. */
+/** Expediente (carpeta) del Sistema Judicial Aurora. */
 @Entity
 @Table(name = "Causas")
 public class Causa {
@@ -19,7 +19,7 @@ public class Causa {
     @NotBlank(message = "El título es obligatorio")
     private String titulo;
 
-    /** Siempre "Penal" en el SPA; se conserva por compatibilidad con la versión anterior. */
+    /** Siempre "Penal" en el SJA; se conserva por compatibilidad con la versión anterior. */
     private String materia;
 
     private String delito;

@@ -1,6 +1,6 @@
-# SystemOPA — Agenda judicial del Sistema Penal Acusatorio (Panamá)
+# SystemOPA — Agenda judicial del Sistema Judicial Aurora (Panamá)
 
-Sistema administrativo para programar las audiencias del Órgano Judicial bajo el Sistema Penal Acusatorio (CPP, Ley 63 de 2008):
+Sistema administrativo para programar las audiencias del Órgano Judicial bajo el Sistema Judicial Aurora (CPP, Ley 63 de 2008):
 causas, jueces, auxiliares de la Oficina Judicial, salas, fiscales y defensores, con validación automática para que **nunca se
 programen dos audiencias a la misma hora con la misma sala, el mismo juez, el mismo auxiliar, el mismo fiscal o el mismo defensor**.
 
@@ -36,7 +36,7 @@ Otras variables: `DB_URL`, `DB_USER`, `DB_PASSWORD`, `SEED_DEMO_USERS`, `COOKIE_
 Las cuentas creadas por el administrador llevan clave temporal y obligan a cambiarla en el primer ingreso.
 
 ## Qué incluye
-- **Catálogos del SPA** (en código, con su fundamento legal): 5 etapas, 39 tipos de audiencia (duración, plazo máximo, quién preside, cuántos
+- **Catálogos del SJA** (en código, con su fundamento legal): 5 etapas, 39 tipos de audiencia (duración, plazo máximo, quién preside, cuántos
   jueces), 8 tipos de juez (Garantías, Municipal, Cumplimiento, Tribunal de Juicio colegiado de 3, Tribunal de Jurados, Tribunal Superior de
   Apelaciones, Sala Penal de la Corte, Juez Comarcal), 17 cargos auxiliares de la Oficina Judicial (Auxiliar de Sala, Auxiliar de Causas,
   Ayudante de Sala, Agente de Seguridad, notificadores, intérprete, técnico AV, etc.), 4 distritos judiciales con su fecha de implementación.
@@ -47,7 +47,7 @@ Las cuentas creadas por el administrador llevan clave temporal y obligan a cambi
   distrito distinto, duración atípica.
 - **Asignación sugerida**: el sistema propone sala, juez y auxiliares libres con el menor número de audiencias de la semana.
 - Páginas: Panel, Agenda Semanal, Causas, Jueces y Tribunales, Auxiliares, Salas, Participantes (admin), Notificaciones, Reportes,
-  Mi agenda, Guía del SPA, Configuración.
+  Mi agenda, Guía del SJA, Configuración.
 - Seguridad: sesión + CSRF, BCrypt, bloqueo tras 5 intentos fallidos (15 min), permisos por rol en el servidor, bitácora de acciones.
 
 La referencia completa de endpoints está en `docs/API.md`.
@@ -63,7 +63,7 @@ error de compilación o de arranque.
 
 ## Fuentes de la investigación
 Código Procesal Penal (Ley 63 de 2008), Modelo de gestión de oficinas judiciales y Procedimientos de la Oficina Judicial del Órgano Judicial
-de Panamá, y estadísticas del SPA (ver `fuentes` en `/api/catalogos` y la pestaña «Distritos y fuentes» de la Guía del SPA).
+de Panamá, y estadísticas del SJA (ver `fuentes` en `/api/catalogos` y la pestaña «Distritos y fuentes» de la Guía del SJA).
 
 ## Usarlo desde el teléfono
 La interfaz es adaptable (menú ☰, audiencias en tarjetas, formularios a pantalla completa) y se puede «instalar» como app.

@@ -67,7 +67,7 @@ public class Personal {
     private boolean requiereFirmaDigital;
     private String numeroCarnetInstitucional;
 
-    // 5.1 PERFIL EN EL SPA (ver Catalogo/Catalogos.java)
+    // 5.1 PERFIL EN EL SJA (ver Catalogo/Catalogos.java)
     /** Distrito judicial: PRIMERO, SEGUNDO, TERCERO o CUARTO. */
     private String distritoJudicial;
     /** Solo si rolSistema = JUEZ (por ejemplo JUEZ_GARANTIAS). */

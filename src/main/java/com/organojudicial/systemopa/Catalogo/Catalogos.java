@@ -8,13 +8,13 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Catálogos del Sistema Penal Acusatorio (SPA) de Panamá: distritos, jueces, auxiliares, etapas y tipos
+ * Catálogos del Sistema Judicial Aurora (SJA) de Panamá: distritos, jueces, auxiliares, etapas y tipos
  * de audiencia. Viven en código (la base de datos solo guarda los códigos) para que las reglas de la
  * agenda —quién es competente, cuántos jueces hacen falta, plazos— no dependan de datos editables.
  *
  * Fuentes: Código Procesal Penal (Ley 63 de 2008); Modelo de gestión para las oficinas judiciales y
  * Procedimientos de la Oficina Judicial V4 (Órgano Judicial de Panamá); estadísticas y monitoreo operativo
- * del SPA. Las duraciones sugeridas NO son valores oficiales: son una estimación orientativa.
+ * del SJA. Las duraciones sugeridas NO son valores oficiales: son una estimación orientativa.
  */
 public final class Catalogos {
 
@@ -424,7 +424,7 @@ public final class Catalogos {
 
     public enum FuncionAudiencia { JUEZ_PRESIDENTE, JUEZ_INTEGRANTE, AUXILIAR, FISCAL, DEFENSOR }
 
-    /** Motivos frecuentes de suspensión (Modelo de gestión y monitoreo operativo del SPA). */
+    /** Motivos frecuentes de suspensión (Modelo de gestión y monitoreo operativo del SJA). */
     public enum MotivoSuspension {
         INASISTENCIA_FISCAL("Inasistencia del fiscal"), INASISTENCIA_DEFENSOR("Inasistencia del defensor"),
         INASISTENCIA_IMPUTADO("Inasistencia del imputado"), INASISTENCIA_VICTIMA("Inasistencia de la víctima"),
@@ -515,7 +515,7 @@ public final class Catalogos {
                 mapa("titulo", "Código Procesal Penal de Panamá (Ley 63 de 2008)", "url", "https://docs.panama.justia.com/federales/leyes/63-de-2008-aug-29-2008.pdf"),
                 mapa("titulo", "Modelo de gestión para las oficinas judiciales (Órgano Judicial)", "url", "https://www.organojudicial.gob.pa/uploads/blogs.dir/4/2023/09/406/modelo-de-gestion-para-las-oficinas-judiciales-validado.pdf"),
                 mapa("titulo", "Procedimientos de la Oficina Judicial V4 (Órgano Judicial, 2016)", "url", "https://www.organojudicial.gob.pa/uploads/wp_repo/uploads/2009/07/Procedimientos-Oficina-Judicial-V4-2016.pdf"),
-                mapa("titulo", "Resumen estadístico del Sistema Penal Acusatorio 2012-2023 (Órgano Judicial)", "url", "https://www.organojudicial.gob.pa/uploads/blogs.dir/1/2024/06/456/resumen-total-de-sistema-penal-acusatorio-consolidado-2012-2023.pdf"));
+                mapa("titulo", "Resumen estadístico del Sistema Judicial Aurora 2012-2023 (Órgano Judicial)", "url", "https://www.organojudicial.gob.pa/uploads/blogs.dir/1/2024/06/456/resumen-total-de-sistema-penal-acusatorio-consolidado-2012-2023.pdf"));
 
         return mapa("roles", roles, "distritos", distritos, "tiposJuez", tiposJuez, "tiposAuxiliar", tiposAuxiliar,
                 "etapas", etapas, "tiposAudiencia", tiposAudiencia, "estadosAudiencia", estados,

@@ -1,4 +1,4 @@
-// Guía del SPA: resumen del Sistema Penal Acusatorio panameño, armado con los mismos catálogos que usa el sistema.
+// Guía del SJA: resumen del Sistema Judicial Aurora panameño, armado con los mismos catálogos que usa el sistema.
 let cat;
 const PESTANAS = [["etapas", "Etapas del proceso"], ["audiencias", "Tipos de audiencia"], ["jueces", "Jueces"], ["oficina", "Oficina Judicial"],
     ["reglas", "Reglas de la agenda"], ["distritos", "Distritos y fuentes"]];
@@ -40,7 +40,7 @@ function dibujar() {
         caja.innerHTML = `<div class="card"><h2>Lo que el sistema valida antes de guardar una audiencia</h2><ul>${REGLAS.map(([t, d]) => `<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join("")}</ul>
             <p class="hint">Horario de audiencias: ${esc(cat.horario.inicio)} a ${esc(cat.horario.fin)}. Las audiencias urgentes (legalización de aprehensión, hábeas corpus…) se atienden en turno de disponibilidad también de noche y en fines de semana.</p></div>`;
     } else {
-        caja.innerHTML = `<div class="card table-wrap"><table class="data"><thead><tr><th>Distrito judicial</th><th>Provincias y comarcas</th><th>SPA vigente desde</th></tr></thead><tbody>
+        caja.innerHTML = `<div class="card table-wrap"><table class="data"><thead><tr><th>Distrito judicial</th><th>Provincias y comarcas</th><th>SJA vigente desde</th></tr></thead><tbody>
             ${cat.distritos.map(d => `<tr><td>${esc(d.nombre)}</td><td>${esc(d.provincias.join(", "))}</td><td>${esc(d.implementacion)}</td></tr>`).join("")}</tbody></table></div>
             <div class="card" style="margin-top:1rem"><h2>Fuentes</h2><ul>${cat.fuentes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a></li>`).join("")}</ul></div>`;
     }

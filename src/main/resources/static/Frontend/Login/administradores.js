@@ -1,9 +1,9 @@
-// Agenda Semanal: ver, agendar, editar y cambiar el estado de las audiencias del SPA.
+// Agenda Semanal: ver, agendar, editar y cambiar el estado de las audiencias del SJA.
 // El servidor valida todo (sala, juez, auxiliar, fiscal y defensor no pueden repetirse a la misma hora);
 // aquí se muestra esa validación en vivo mientras se llena el formulario.
 let audiencias = [];
 let causas = [];
-let cat = null;            // catálogos del SPA
+let cat = null;            // catálogos del SJA
 let disp = null;           // última disponibilidad recibida
 let editando = null;       // audiencia en edición (objeto) o null
 let seleccion = limpiarSeleccion();

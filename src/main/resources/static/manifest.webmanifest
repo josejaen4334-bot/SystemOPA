@@ -1,6 +1,6 @@
 {
- "name": "Agenda Judicial SPA",
- "short_name": "Agenda SPA",
+ "name": "Agenda Judicial SJA",
+ "short_name": "Agenda SJA",
  "lang": "es",
  "start_url": "/Frontend/Login/login.html",
  "scope": "/",

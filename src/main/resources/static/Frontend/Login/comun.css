@@ -52,7 +52,7 @@ table.data th { font-size: 0.7rem; text-transform: uppercase; color: #6b7280; }
     .app, .main { display: block; height: auto; overflow: visible; }
 }
 
-/* ── Agenda de audiencias SPA ───────────────────────────────── */
+/* ── Agenda de audiencias SJA ───────────────────────────────── */
 .badge { display: inline-block; font-size: 0.7rem; padding: 0.1rem 0.5rem; border-radius: 9999px; border: 1px solid #e5e7eb; background: #f3f4f6; color: #374151; white-space: nowrap; }
 .badge.etapa-INVESTIGACION { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
 .badge.etapa-INTERMEDIA { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }

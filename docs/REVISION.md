@@ -1,7 +1,7 @@
 # Revisión de código — SystemOPA
 
 ## Mapa
-Agenda de audiencias del Sistema Penal Acusatorio (Panamá). Spring Boot 4 / Java 21 / Gradle, JPA + MySQL, Spring Security (sesión + CSRF), frontend estático (HTML/CSS/JS sin frameworks) en `static/Frontend/Login/`. Capas: `Controller → Service → Repository → Model`, reglas anti-choques en `Service/ValidadorAgenda` (Java puro, con 28 pruebas).
+Agenda de audiencias del Sistema Judicial Aurora (Panamá). Spring Boot 4 / Java 21 / Gradle, JPA + MySQL, Spring Security (sesión + CSRF), frontend estático (HTML/CSS/JS sin frameworks) en `static/Frontend/Login/`. Capas: `Controller → Service → Repository → Model`, reglas anti-choques en `Service/ValidadorAgenda` (Java puro, con 28 pruebas).
 
 ## Qué se verificó
 - Sintaxis de todos los `.java` y `.js`; `ValidadorAgendaTest` 28/28 y `DemoDatosTest` (334 personas, 25 salas, 67 causas, 688 audiencias) pasan.
@@ -36,5 +36,5 @@ Agenda de audiencias del Sistema Penal Acusatorio (Panamá). Spring Boot 4 / Jav
 ## Interfaz (mejoras aplicadas)
 - Paleta navy + dorado tomada del escudo, títulos serif, foco dorado, sombras suaves.
 - Logo circular con aro dorado en menú, login (escritorio y móvil) y favicon en todas las páginas.
-- Textos neutrales ("Agenda SPA") y aviso de proyecto académico.
+- Textos neutrales ("Agenda SJA") y aviso de proyecto académico.
 - Adaptable: móvil (menú ☰, tarjetas), tableta, pantallas grandes, horizontal, notch (safe-area), menos movimiento e impresión.

@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Reglas de la agenda del SPA (Anti-Choques y competencia). Es Java puro, sin Spring ni base de datos:
+ * Reglas de la agenda del SJA (Anti-Choques y competencia). Es Java puro, sin Spring ni base de datos:
  * el servicio le entrega los datos ya cargados y aquí solo se decide qué es error y qué es advertencia.
  * Los códigos y mensajes están documentados en docs/API.md (sección 8.4).
  */

@@ -48,7 +48,7 @@ public class Audiencia {
     @Column(nullable = false)
     private String estado;
 
-    // --- Campos del SPA (nulos en audiencias creadas con la versión anterior) ---
+    // --- Campos del SJA (nulos en audiencias creadas con la versión anterior) ---
     private String tipo;
     private Long salaId;
     private String motivoSuspension;
