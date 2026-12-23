@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participantes — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <link rel="stylesheet" href="participantes.css">
+    <script src="comun.js" defer></script>
+    <script src="participantes.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="participantes"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Participantes</h1>
+                <p class="topbar-sub" id="subtitle">Personal del Órgano Judicial.</p>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="btn" id="exportBtn">Exportar CSV</button>
+                <button type="button" class="btn btn-primary" id="addBtn">+ Agregar participante</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="toolbar">
+                <input type="search" id="search" placeholder="Buscar por nombre, cédula o cargo…" aria-label="Buscar participante">
+                <select id="roleFilter" aria-label="Rol"><option value="">Todos los roles</option></select>
+                <select id="stateFilter" aria-label="Estado"><option value="">Todos los estados</option><option value="ACTIVO" selected>Activos</option></select>
+            </div>
+            <div class="people" id="people"></div>
+        </div>
+    </main>
+</div>
+
+<!-- Formulario emergente -->
+<dialog class="modal" id="modal">
+    <form id="form" method="dialog">
+        <h2 id="modalTitle">Agregar participante</h2>
+        <div class="form-grid">
+        <label class="field">Cédula
+            <input name="cedula" type="text" required>
+        </label>
+        <label class="field">Rol en el sistema
+            <select name="rolSistema" required></select>
+        </label>
+        <label class="field" id="tipoJuezBox">Tipo de juez
+            <select name="tipoJuez"></select>
+        </label>
+        <label class="field" id="tipoAuxiliarBox">Cargo del auxiliar
+            <select name="tipoAuxiliar"></select>
+        </label>
+        <label class="field">Distrito judicial
+            <select name="distritoJudicial"></select>
+        </label>
+        <label class="field">Primer nombre
+            <input name="primerNombre" type="text" required>
+        </label>
+        <label class="field">Segundo nombre
+            <input name="segundoNombre" type="text">
+        </label>
+        <label class="field">Primer apellido
+            <input name="primerApellido" type="text" required>
+        </label>
+        <label class="field">Segundo apellido
+            <input name="segundoApellido" type="text">
+        </label>
+        <label class="field">Cargo
+            <input name="cargo" type="text" required>
+        </label>
+        <label class="field">Despacho asignado
+            <input name="despachoAsignado" type="text">
+        </label>
+        <label class="field">Correo institucional
+            <input name="correoInstitucional" type="email">
+        </label>
+        <label class="field">Celular
+            <input name="telefonoCelular" type="tel">
+        </label>
+        <label class="field">Fecha de ingreso
+            <input name="fechaIngreso" type="date">
+        </label>
+        <label class="field">Estado laboral
+            <select name="estadoLaboral" required></select>
+        </label>
+        <label class="field span-all">Idiomas (intérpretes: lenguas que domina)
+            <input name="idiomas" type="text" maxlength="200" placeholder="Inglés, Ngäbere, Lengua de señas panameña">
+        </label>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="modal-actions">
+            <button type="button" class="btn" data-close>Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog class="modal" id="claveModal">
+    <h2 id="claveTitulo">Cuenta de acceso</h2>
+    <p id="claveTexto"></p>
+    <div class="secret" id="claveValor"></div>
+    <p class="hint">Entréguesela a la persona por un canal seguro. Es temporal: el sistema le pedirá cambiarla al entrar. No se vuelve a mostrar.</p>
+    <div class="modal-actions">
+        <button type="button" class="btn" id="copiarClave">Copiar</button>
+        <button type="button" class="btn btn-primary" id="cerrarClave">Listo</button>
+    </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

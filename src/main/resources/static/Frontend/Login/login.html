@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda SPA — Inicio de Sesión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <script src="login.js"></script>
+    <link rel="icon" type="image/png" href="/Imagenes/Logo/icono-192.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0b1d3e">
+    <link rel="apple-touch-icon" href="/Imagenes/Logo/icono-192.png">
+</head>
+<body>
+
+<div class="login-wrapper">
+
+    <!-- Panel izquierdo: branding institucional -->
+    <div class="left-panel">
+        <div class="left-content">
+
+            <!-- Escudo / emblema -->
+            <div class="crest-wrap">
+                <img src="../../Imagenes/Logo/logoOPA.jpeg" height="146px" width="146px" alt="Logo"/>
+            </div>
+
+            <div class="brand-text">
+                <p class="eyebrow">República de Panamá</p>
+                <h1 class="brand-title">Agenda de<br />Audiencias</h1>
+                <div class="divider-short"></div>
+                <p class="brand-subtitle">Sistema Penal Acusatorio<br />Panamá — Proyecto académico</p>
+            </div>
+
+            <!-- Balanza decorativa y cita -->
+            <div class="quote-section">
+                <svg class="scale-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="36" y="62" width="8" height="10" fill="#dba830" opacity="0.9" />
+                    <rect x="24" y="71" width="32" height="3" rx="1.5" fill="#dba830" />
+                    <rect x="39" y="20" width="2" height="44" fill="#dba830" opacity="0.9" />
+                    <rect x="12" y="19" width="56" height="2.5" rx="1.25" fill="#dba830" />
+                    <line x1="18" y1="21.5" x2="18" y2="32" stroke="#dba830" stroke-width="1.5" stroke-dasharray="2 1.5" />
+                    <line x1="62" y1="21.5" x2="62" y2="32" stroke="#dba830" stroke-width="1.5" stroke-dasharray="2 1.5" />
+                    <path d="M10 32 Q18 37 26 32" stroke="#dba830" stroke-width="1.8" fill="none" />
+                    <path d="M54 32 Q62 37 70 32" stroke="#dba830" stroke-width="1.8" fill="none" />
+                    <circle cx="40" cy="17" r="3.5" fill="#dba830" />
+                    <circle cx="40" cy="17" r="1.8" fill="#0a1628" />
+                </svg>
+
+                <div class="quote-box">
+                    <p class="quote-text">"La justicia es la virtud que da a cada uno lo que le corresponde, conforme a la razón y la ley."</p>
+                    <p class="quote-author">— Ulpiano</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Panel derecho: formulario -->
+    <div class="right-panel">
+
+        <!-- Barra superior -->
+        <div class="top-bar">
+            <div class="brand-mobile">
+                <span class="brand-mobile-text">Agenda SPA</span>
+            </div>
+        </div>
+
+        <!-- Área del formulario -->
+        <div class="form-area">
+            <div class="form-container">
+
+                <!-- Encabezado móvil -->
+                <div class="mobile-heading">
+                    <img class="mobile-crest" src="../../Imagenes/Logo/icono-192.png" alt="Logo" width="72" height="72">
+                    <p class="eyebrow">Sistema Penal Acusatorio</p>
+                    <h1 class="mobile-title">Agenda de Audiencias</h1>
+                    <div class="divider-short"></div>
+                </div>
+
+                <!-- Encabezado del formulario -->
+                <div class="form-header">
+                    <p class="eyebrow">Acceso al Sistema</p>
+                    <h2 class="form-title">Inicio de Sesión</h2>
+                    <p class="form-subtitle">Ingrese sus credenciales para acceder al portal jurisdiccional.</p>
+                </div>
+
+                <!-- Mensaje de error -->
+                <div id="errorBox" class="error-box" style="display:none;">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="7" stroke="#e05555" stroke-width="1.5" />
+                        <path d="M8 4.5V8.5" stroke="#e05555" stroke-width="1.5" stroke-linecap="round" />
+                        <circle cx="8" cy="11" r="0.8" fill="#e05555" />
+                    </svg>
+                    <p id="errorText" class="error-text"></p>
+                </div>
+
+                <form id="loginForm" novalidate>
+
+                    <!-- Cédula -->
+                    <div class="field-group">
+                        <label for="cedula" class="field-label">Cédula</label>
+                        <div class="input-wrapper">
+                            <div class="input-icon" id="cedulaIcon">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="5.5" r="3" stroke="#dba830" stroke-width="1.4" />
+                                    <path d="M2.5 13.5C2.5 11.015 5.015 9 8 9C10.985 9 13.5 11.015 13.5 13.5" stroke="#dba830" stroke-width="1.4" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <input
+                                    type="text"
+                                    id="cedula"
+                                    name="cedula"
+                                    class="text-input"
+                                    placeholder="Número de cédula"
+                                    autocomplete="username"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Contraseña -->
+                    <div class="field-group">
+                        <label for="password" class="field-label">Contraseña</label>
+                        <div class="input-wrapper">
+                            <div class="input-icon" id="passwordIcon">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <rect x="3" y="7" width="10" height="8" rx="1.5" stroke="#dba830" stroke-width="1.4" />
+                                    <path d="M5 7V5C5 3.343 6.343 2 8 2C9.657 2 11 3.343 11 5V7" stroke="#dba830" stroke-width="1.4" stroke-linecap="round" />
+                                    <circle cx="8" cy="11" r="1.2" fill="#dba830" />
+                                </svg>
+                            </div>
+                            <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="text-input password-input"
+                                    placeholder="••••••••••••"
+                                    autocomplete="current-password"
+                            />
+                            <button type="button" id="togglePassword" class="toggle-password" aria-label="Mostrar contraseña">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" id="eyeOpen">
+                                    <path d="M2 8C2 8 4.5 3.5 8 3.5C11.5 3.5 14 8 14 8C14 8 11.5 12.5 8 12.5C4.5 12.5 2 8 2 8Z" stroke="currentColor" stroke-width="1.3" />
+                                    <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" id="eyeClosed" style="display:none;">
+                                    <path d="M2 8C2 8 4.5 3.5 8 3.5C11.5 3.5 14 8 14 8C14 8 11.5 12.5 8 12.5C4.5 12.5 2 8 2 8Z" stroke="currentColor" stroke-width="1.3" />
+                                    <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3" />
+                                    <line x1="2" y1="14" x2="14" y2="2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Fila de opciones -->
+                    <div class="options-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="keepSession" class="checkbox-input" />
+                            <span class="checkbox-text">Mantener sesión activa</span>
+                        </label>
+                        <a href="#" class="forgot-link">¿Olvidó su contraseña?</a>
+                    </div>
+
+                    <!-- Botón de envío -->
+                    <button type="submit" id="submitBtn" class="submit-btn">
+              <span id="submitContent" class="submit-content">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <rect x="1" y="6" width="9" height="7" rx="1.2" stroke="#060d1a" stroke-width="1.4" />
+                  <path d="M3.5 6V4.5C3.5 2.843 4.843 1.5 6.5 1.5H7.5C9.157 1.5 10.5 2.843 10.5 4.5V6" stroke="#060d1a" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+                Ingresar al Sistema
+              </span>
+                    </button>
+                </form>
+
+                <!-- Aviso institucional -->
+                <div class="notice-box">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="notice-icon">
+                        <circle cx="7" cy="7" r="6" stroke="#dba830" stroke-width="1.2" opacity="0.7" />
+                        <path d="M7 4.5V7.5" stroke="#dba830" stroke-width="1.2" stroke-linecap="round" />
+                        <circle cx="7" cy="9.5" r="0.7" fill="#dba830" />
+                    </svg>
+                    <p class="notice-text">
+                        El acceso no autorizado a este sistema constituye una infracción tipificada en la legislación vigente. Toda actividad queda registrada.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Pie de página -->
+        <div class="footer">
+            <p class="footer-copy">© 2026 Agenda SPA · Proyecto académico. No es un sistema oficial del Órgano Judicial.</p>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

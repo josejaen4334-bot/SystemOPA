@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <link rel="stylesheet" href="reportes.css">
+    <script src="comun.js" defer></script>
+    <script src="reportes.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="reportes"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Reportes</h1>
+                <p class="topbar-sub" id="subtitle">Cifras calculadas a partir de los datos registrados.</p>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="btn" id="printBtn">Imprimir / PDF</button>
+                <button type="button" class="btn" id="csvHearings">Audiencias CSV</button>
+                <button type="button" class="btn btn-primary" id="csvCases">Causas CSV</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="toolbar">
+                <label>Desde <input type="date" id="from"></label>
+                <label>Hasta <input type="date" id="to"></label>
+                <button type="button" class="btn" id="clear">Ver todo</button>
+            </div>
+            <div class="stats" id="stats"></div>
+            <div class="columns">
+                <section class="card"><h2>Causas por etapa</h2><div id="byMatter"></div></section>
+                <section class="card"><h2>Audiencias por estado</h2><div id="byState"></div></section>
+                <section class="card"><h2>Audiencias por tipo</h2><div id="byType"></div></section>
+                <section class="card"><h2>Audiencias por etapa</h2><div id="byStage"></div></section>
+                <section class="card"><h2>Audiencias por juez</h2><div id="byJudge"></div></section>
+                <section class="card"><h2>Audiencias por sala</h2><div id="byRoom"></div></section>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

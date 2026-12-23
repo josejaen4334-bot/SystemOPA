@@ -1,0 +1,22 @@
+{
+ "name": "Agenda Judicial SPA",
+ "short_name": "Agenda SPA",
+ "lang": "es",
+ "start_url": "/Frontend/Login/login.html",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0b1d3e",
+ "theme_color": "#0b1d3e",
+ "icons": [
+  {
+   "src": "/Imagenes/Logo/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/Imagenes/Logo/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

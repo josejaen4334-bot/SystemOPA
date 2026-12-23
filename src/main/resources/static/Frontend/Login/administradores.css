@@ -1,0 +1,743 @@
+/*
+  ══════════════════════════════════════════════════════════════════════════
+  GLOSARIO RÁPIDO — cómo se lee una regla CSS
+  ══════════════════════════════════════════════════════════════════════════
+
+  .mi-clase {
+      propiedad: valor;
+  }
+
+    .mi-clase   → el SELECTOR: a qué elemento del HTML le aplica esto.
+                  El punto (.) significa "elementos que tienen class="mi-clase"".
+    propiedad   → QUÉ característica visual vas a cambiar (color, tamaño...).
+    valor       → A QUÉ la vas a cambiar.
+
+  OTROS TIPOS DE SELECTOR que vas a ver en este archivo:
+
+    *                Selecciona TODOS los elementos, sin excepción.
+    body             Selecciona la etiqueta <body> directamente (sin punto,
+                     porque no es una clase sino una etiqueta HTML).
+    .a .b            Dos clases separadas por espacio = "el elemento con
+                     clase b que está DENTRO de un elemento con clase a".
+                     Ej: .nav-item .nav-icon → el .nav-icon que vive dentro
+                     de un .nav-item.
+    .a.b             Dos clases PEGADAS (sin espacio) = "el elemento que
+                     tiene AMBAS clases a la vez". Ej: .nav-item.active →
+                     un elemento que es nav-item Y ADEMÁS active al mismo tiempo.
+    .a:hover         ":hover" es un PSEUDO-CLASE: dice "cuando el mouse
+                     está ENCIMA de este elemento". Sirve para efectos al pasar
+                     el cursor.
+    .a:last-child    Otro pseudo-selector: "el último elemento hijo dentro
+                     de su contenedor".
+    .a:first-child   "el primer elemento hijo".
+    table.hearings   Etiqueta + clase pegadas = "una <table> que además
+                     tenga class="hearings"".
+
+  UNIDADES DE MEDIDA que vas a ver:
+
+    px     píxeles: unidad fija, siempre el mismo tamaño físico.
+    rem    "root em": relativo al tamaño de fuente base del documento
+           (normalmente 1rem = 16px). Si el usuario agranda la letra del
+           navegador, todo lo medido en rem crece proporcionalmente.
+           Por eso se usa mucho en vez de px: es más accesible.
+    %      porcentaje relativo al elemento padre (contenedor).
+    vh     "viewport height": 100vh = el alto TOTAL de la pantalla visible.
+    9999px Un truco común para bordes: un número de radio tan grande que
+           siempre da como resultado una forma perfectamente redonda/píldora.
+
+  COLORES:
+    #0b1d3e             Color en hexadecimal (rojo-verde-azul en base 16).
+    rgba(255,255,255,.1) "red, green, blue, alpha" — los primeros 3 son el
+                         color (255,255,255 = blanco) y el 4to (alpha) es la
+                         TRANSPARENCIA: 0 = invisible, 1 = totalmente opaco.
+                         0.1 = casi transparente (10% visible).
+
+  COMENTARIOS EN CSS: todo lo que está entre  y (como este bloque)
+es ignorado por el navegador, solo sirve para que las personas entiendan
+el código.
+══════════════════════════════════════════════════════════════════════════
+*/
+
+/* ─── Reset & base ──────────────────────────────────────────────────────── */
+
+/* El selector * = "TODOS los elementos de la página, sin excepción".
+   box-sizing: border-box → hace que cuando le pongas ancho/alto a algo,
+   el padding y el borde se CUENTEN dentro de ese ancho, en vez de sumarse
+   por fuera. Es el ajuste "obligatorio" que casi todo proyecto CSS pone
+   primero, porque evita que las cajas se hagan más grandes de lo esperado. */
+* { box-sizing: border-box; }
+
+/* body = toda la página. Aquí se definen los estilos "por defecto"
+   que va a heredar todo el contenido, a menos que algo más específico
+   lo sobreescriba. */
+    body {
+    margin: 0; /* quita el margen blanco que los navegadores ponen por defecto alrededor de la página */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* ↑ Lista de fuentes en orden de preferencia: el navegador usa la
+         primera que tenga instalada. Son fuentes "del sistema" (las que ya
+         trae cada computadora/celular), por eso carga rápido y se ve nativo. */
+    background: #f9fafb; /* color de fondo de toda la página: gris muy clarito */
+    color: #111827;      /* color del texto por defecto: casi negro */
+}
+
+/* Clase reutilizable: cualquier elemento con class="mono" usará una
+   fuente "monoespaciada" (todas las letras ocupan el mismo ancho),
+   típica para mostrar códigos, horas o números. */
+.mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+
+/* ─── Layout ────────────────────────────────────────────────────────────── */
+
+/* .app = el contenedor MÁS grande, el que envuelve sidebar + main.
+   display: flex → convierte a .app en un "contenedor flexible": sus hijos
+   directos (el <aside class="sidebar"> y el <main class="main">) se
+   acomodan automáticamente EN FILA, uno al lado del otro (por defecto
+   flex pone los elementos en horizontal). Es la base de todo el layout. */
+.app {
+    display: flex;
+    height: 100vh;   /* antes era min-height: ahora es un alto FIJO, ni un pixel más */
+    overflow: hidden; /* .app en sí nunca scrollea; el scroll pasa a .main (ver abajo) */
+}
+
+/* .main = la columna derecha (topbar + resumen + calendario). */
+.main {
+    flex: 1;
+    /* ↑ "flex: 1" = "crece y ocupa TODO el espacio que sobre" dentro del
+         contenedor flex (.app). Como el sidebar mide un ancho fijo
+         (16rem), .main se estira para llenar el resto del ancho disponible. */
+    display: flex;             /* .main TAMBIÉN es un contenedor flex... */
+    flex-direction: column;    /* ...pero organiza a SUS hijos en COLUMNA
+                                    (topbar arriba, resumen debajo, calendario abajo). */
+    min-width: 0;
+    /* ↑ Truco técnico: sin esto, en un flex container el contenido (como
+         texto largo o tablas anchas) puede "empujar" y romper el layout,
+         en vez de recortarse/scrollear como uno espera. */
+    min-height: 0;
+    /* ↑ Mismo truco pero en vertical: sin esto, .main "se estira" para
+         mostrar TODO su contenido de golpe y el que termina scrolleando
+         es el body (toda la página, sidebar incluido). Con min-height: 0
+         le decimos "puedes ser más chico que tu contenido", habilitando
+         que el scroll interno de abajo funcione de verdad. */
+    overflow-y: auto;
+    /* ↑ Aquí es donde AHORA vive el scroll: solo esta columna (topbar +
+         resumen + calendario) se mueve. El .sidebar, al estar afuera de
+         .main, se queda quieto porque .app no scrollea (overflow: hidden). */
+    background: #f9fafb;
+}
+
+/* ─── Sidebar ───────────────────────────────────────────────────────────── */
+
+/* .sidebar = la barra lateral izquierda completa (el <aside>). */
+.sidebar {
+    width: 16rem;       /* ancho FIJO de la barra: 16rem (=256px aprox) */
+    flex-shrink: 0;
+    /* ↑ Le dice a .sidebar "NO te encojas nunca", aunque el contenido de
+         al lado necesite más espacio. Así el ancho de 16rem siempre se
+         respeta. */
+    min-height: 100vh;  /* que ocupe como mínimo toda la altura de la pantalla */
+    display: flex;
+    flex-direction: column;
+    /* ↑ Organiza sus hijos (logo, nav, status, user) en columna, uno
+         debajo del otro, de arriba hacia abajo. */
+    background: #0b1d3e; /* azul marino oscuro, el color de fondo de todo el sidebar */
+}
+
+/* Caja del logo (arriba del todo del sidebar) */
+.sidebar-logo {
+    padding: 1.25rem 1.5rem; /* espacio interno: 1.25rem arriba/abajo, 1.5rem izq/der */
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    /* ↑ línea delgada casi invisible (blanco al 10% de opacidad) para
+         separar visualmente el logo del menú de abajo */
+    display: flex;
+    align-items: center; /* centra verticalmente el ícono y el texto entre sí */
+    gap: 0.75rem;         /* espacio entre el ícono ⚖ y el bloque de texto */
+}
+.sidebar-logo-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem; /* esquinas redondeadas (cuadrado con bordes suaves) */
+    display: flex;
+    align-items: center;
+    justify-content: center; /* centra el símbolo ⚖ tanto vertical como horizontalmente */
+    font-size: 0.875rem;
+    font-weight: 700; /* texto en negrita (700 = "bold") */
+    color: #fff;
+}
+.sidebar-logo-title {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.2; /* separación entre líneas, si el texto se partiera en 2 */
+}
+.sidebar-logo-sub {
+    color: rgba(255,255,255,0.4); /* blanco semi-transparente = gris clarito sobre fondo oscuro */
+    font-size: 0.75rem;
+}
+
+/* Contenedor del menú de navegación */
+.sidebar-nav {
+    flex: 1;
+    /* ↑ "flex: 1" aquí hace que el <nav> ocupe TODO el espacio vertical
+         sobrante dentro del sidebar, empujando el bloque de "usuario"
+         hacia el fondo (por eso el usuario siempre queda pegado abajo). */
+    padding: 1rem 0.75rem;
+    display: flex;
+    flex-direction: column; /* los botones del menú, uno debajo del otro */
+    gap: 0.125rem;          /* espacio pequeñito entre cada botón */
+}
+
+/* Estilo BASE de cada botón del menú (aplica a todos, activo o no) */
+.nav-item {
+    width: 100%;                /* ocupa todo el ancho disponible del <nav> */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;                /* espacio entre el ícono y el texto */
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;       /* esquinas redondeadas */
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.6); /* texto gris clarito (60% blanco) por defecto */
+    background: transparent;      /* sin fondo, transparente */
+    border: none;                 /* quita el borde que traen los <button> por defecto */
+    cursor: pointer;              /* el mouse se convierte en "manito" al pasar por encima */
+    text-align: left;             /* el texto se alinea a la izquierda (los botones lo centran por defecto) */
+    transition: background-color 0.15s, color 0.15s;
+    /* ↑ "transition" hace que los cambios de color/fondo (por ejemplo al
+         pasar el mouse) ocurran de forma SUAVE, animada en 0.15 segundos,
+         en vez de cambiar de golpe. */
+}
+
+/* :hover = "cuando el cursor está encima de un .nav-item" */
+.nav-item:hover {
+    background: rgba(255,255,255,0.05); /* fondo blanco casi invisible, apenas un resalte */
+    color: rgba(255,255,255,0.9);       /* el texto se aclara un poco más */
+}
+
+/* .nav-item.active → clases PEGADAS = el botón que tiene AMBAS clases
+   (es un nav-item Y ADEMÁS está marcado como el actualmente seleccionado) */
+.nav-item.active {
+    background: rgba(255,255,255,0.1); /* fondo un poco más visible que el hover */
+    color: #fff;                        /* texto blanco puro, se destaca del resto */
+    font-weight: 500;
+}
+
+/* .nav-item .nav-icon → selector "anidado": el .nav-icon que está DENTRO
+   de un .nav-item (no aplica a un .nav-icon suelto en cualquier otro lado) */
+.nav-item .nav-icon { font-size: 1rem; }
+
+/* .nav-item .nav-label → el texto dentro de cada botón. flex:1 hace que
+   ese texto ocupe todo el espacio sobrante, empujando el badge (si existe)
+   hacia la derecha del todo. */
+.nav-item .nav-label { flex: 1; }
+
+/* La burbujita roja con el número de notificaciones (ej: "2") */
+.nav-badge {
+    background: #ef4444; /* rojo */
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: 9999px; /* número gigante = siempre queda perfectamente redondo/ovalado */
+    line-height: 1;
+}
+
+/* Panel de "Estado del sistema" */
+.sidebar-status {
+    margin: 0 0.75rem 1rem; /* margen: 0 arriba, 0.75rem izq/der, 1rem abajo */
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: #163065; /* azul, un tono intermedio entre el fondo y los íconos */
+}
+.sidebar-status-title {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    text-transform: uppercase;  /* fuerza el texto a MAYÚSCULAS aunque en el HTML esté en minúscula */
+    letter-spacing: 0.1em;      /* separa un poco las letras entre sí (efecto "elegante" en mayúsculas) */
+    margin-bottom: 0.5rem;
+}
+
+/* Cada fila dentro del panel de estado (ej: "Anti-Choques ... ACTIVO") */
+.sidebar-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* ↑ "space-between" empuja el primer hijo (la etiqueta) totalmente a
+         la izquierda y el último hijo (el valor) totalmente a la derecha,
+         dejando el espacio vacío en medio. */
+    margin-bottom: 0.375rem; /* separación entre cada fila */
+}
+
+/* :last-child = "SOLO si es la última fila dentro de su contenedor" */
+.sidebar-status-row:last-child { margin-bottom: 0; } /* a la última no le pone margen extra abajo */
+
+.sidebar-status-label {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.75rem;
+}
+.sidebar-status-value {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+/* .sidebar-status-value.ok → el valor que ADEMÁS tiene la clase "ok" (positivo) */
+.sidebar-status-value.ok { color: #4ade80; }   /* verde */
+/* .sidebar-status-value.warn → el que tiene la clase "warn" (alerta) */
+.sidebar-status-value.warn { color: #f87171; } /* rojo/rosado */
+
+/* Bloque del usuario, al fondo del sidebar */
+.sidebar-user {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1); /* línea separadora arriba de este bloque */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.sidebar-user-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px; /* círculo perfecto */
+    background: #4a72b8;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* centra las iniciales "AV" dentro del círculo */
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0; /* que el círculo nunca se achique aunque el nombre sea largo */
+}
+.sidebar-user-name {
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;    /* no permite que el texto se parta en 2 líneas */
+    overflow: hidden;       /* si el texto no cabe, esconde lo que sobra */
+    text-overflow: ellipsis; /* y en vez de cortarlo feo, pone "..." al final */
+}
+.sidebar-user-role {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+}
+
+/* ─── Topbar ────────────────────────────────────────────────────────────── */
+
+/* Barra superior blanca, con el título "Agenda Semanal" y los botones */
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb; /* línea gris clarita que la separa del contenido de abajo */
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: sticky;
+    /* ↑ "sticky" = este elemento se comporta normal mientras haces scroll,
+         pero en cuanto llega al borde indicado (top: 0) se "pega" ahí y
+         deja de moverse, aunque el resto de la página siga bajando. */
+    top: 0;   /* el punto en el que se "pega": el borde SUPERIOR de su contenedor con scroll */
+    z-index: 10;
+    /* ↑ El "z-index" decide qué elemento queda POR ENCIMA de cuál cuando
+         se superponen (como capas). Un número más alto = más arriba/visible.
+         Aquí asegura que el topbar quede sobre el contenido al hacer scroll. */
+}
+/* Selector anidado: el <h1> que está DENTRO de .topbar (no cualquier h1 de la página) */
+.topbar h1 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+}
+.topbar-sub {
+    margin: 0;
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+.topbar-actions {
+    margin-left: auto;
+    /* ↑ Truco clásico de flexbox: "margin-left: auto" en un elemento lo
+         empuja hasta pegarlo contra el borde derecho del contenedor,
+         dejando todo el espacio libre a su izquierda. Así los botones
+         quedan del lado derecho del topbar. */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* espacio entre los 3 botones */
+}
+
+/* Estilo base para los botones "← Semana anterior" / "Semana siguiente →" */
+.btn {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #6b7280;
+    cursor: pointer;
+    transition: background-color 0.15s; /* cambio de color de fondo animado y suave */
+}
+.btn:hover { background: #f9fafb; } /* al pasar el mouse, fondo gris clarito */
+
+/* .btn-primary se SUMA a .btn en el HTML (class="btn btn-primary"), y
+   sobreescribe/agrega estilos para el botón "Hoy", que es el destacado */
+.btn-primary {
+    background: #2563eb; /* azul */
+    color: #fff;
+    border: none;
+    font-weight: 500;
+}
+.btn-primary:hover { background: #1d4ed8; } /* azul más oscuro al pasar el mouse */
+
+/* ─── Summary bar ───────────────────────────────────────────────────────── */
+
+/* Franja blanca con el resumen de confirmadas/pendientes/conflictos */
+.summary {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+}
+.summary-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    /* ↑ Si la pantalla es angosta y no entran todos los items en una
+         fila, "wrap" permite que pasen a una segunda línea en vez de
+         quedar apretados o desbordar la pantalla. */
+}
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* espacio entre el puntito de color y el texto */
+}
+
+/* El "puntito" de color (círculo pequeño) */
+.dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px; /* círculo perfecto */
+    display: inline-block;
+    /* ↑ Un <span> normalmente es "inline" y NO respeta width/height;
+         "inline-block" le permite comportarse como una cajita con medidas
+         propias, sin dejar de fluir junto al texto de al lado. */
+}
+.dot-green { background: #22c55e; }
+.dot-amber { background: #fbbf24; }
+.dot-red { background: #ef4444; }
+
+.summary-text { font-size: 0.875rem; color: #374151; }
+/* .summary-text .count → el número (ej "7"), dentro de un .summary-text */
+.summary-text .count { font-weight: 600; } /* el número resaltado en negrita */
+/* .summary-text .desc → la descripción de al lado del número (ej "confirmadas") */
+.summary-text .desc { color: #9ca3af; margin-left: 0.25rem; }
+
+/* .summary-text.alert → un .summary-text que ADEMÁS tiene la clase "alert"
+   (el caso de "conflicto detectado") — se pinta todo en rojo */
+.summary-text.alert { color: #dc2626; font-weight: 500; }
+.summary-text.alert .desc { color: inherit; margin-left: 0.25rem; }
+/* ↑ "color: inherit" = "usa el mismo color que tiene tu elemento padre",
+     en vez del gris que tenía .desc normalmente. Así el texto de
+     "conflicto detectado" queda todo rojo, sin partes grises. */
+
+/* Línea vertical delgadita que separa los 3 bloques del resumen */
+.divider-v {
+    width: 1px;
+    height: 1rem;
+    background: #e5e7eb;
+}
+
+/* Recuadro rojo grande de advertencia, a la derecha del resumen */
+.summary-warning {
+    margin-left: auto; /* lo empuja hasta el borde derecho de .summary-row */
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    background: #fef2f2;    /* rojo muy clarito de fondo */
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+/* ─── Calendar content ──────────────────────────────────────────────────── */
+
+/* Contenedor de todos los bloques de día (Lunes...Viernes) */
+.content {
+    flex: 1;             /* ocupa TODO el espacio vertical restante dentro de .main */
+    padding: 1.25rem 1.5rem;
+    overflow: auto;
+    /* ↑ Si el contenido es más alto que el espacio disponible, esta zona
+         obtiene SU PROPIA barra de scroll (en vez de que scrollee toda la
+         página junto con el sidebar). */
+}
+
+/* La "tarjeta" completa de UN día (encabezado + tabla) */
+.day-block {
+    margin-bottom: 1rem;         /* separación con el siguiente día */
+    border-radius: 0.75rem;      /* esquinas redondeadas de toda la tarjeta */
+    overflow: hidden;
+    /* ↑ Esto hace que el contenido de adentro (el encabezado de color y
+         la tabla) también respete las esquinas redondeadas del borde,
+         en vez de sobresalir en cuadrado por encima del redondeo. */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05); /* sombra suave, le da profundidad a la tarjeta */
+    border: 1px solid #e5e7eb;
+}
+/* .day-block.has-conflict → una tarjeta que ADEMÁS tiene la clase
+   "has-conflict" (el viernes en este caso): le cambia el color del borde */
+.day-block.has-conflict { border-color: #fecaca; } /* borde rosado/rojizo en vez de gris */
+
+/* Encabezado oscuro de cada día (número + nombre + fecha) */
+.day-header {
+    padding: 0.625rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #0b1d3e; /* azul marino, igual que el sidebar */
+}
+/* .day-header.conflict → el encabezado del día que tiene conflicto:
+   en vez de azul, se pinta de rojo */
+.day-header.conflict { background: #dc2626; }
+
+.day-num {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem; /* número grande, ej "21" */
+    line-height: 1;
+}
+.day-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+.day-date {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+}
+.day-meta {
+    margin-left: auto; /* empuja "2 audiencias" y el badge de conflicto a la derecha */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.day-count {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.75rem;
+}
+/* Insignia blanca "⚠ CONFLICTO" que solo aparece en el día con problema */
+.day-conflict-badge {
+    background: #fff;
+    color: #dc2626;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px; /* forma de píldora */
+}
+
+/* ── La tabla de audiencias de cada día ── */
+
+/* table.hearings → SOLO las <table> que tengan class="hearings"
+   (por si en el futuro hay otras tablas distintas en la página) */
+table.hearings {
+    width: 100%;
+    border-collapse: collapse;
+    /* ↑ Por defecto, las tablas HTML dejan un pequeño espacio entre
+         celdas; "collapse" hace que los bordes se junten en una sola
+         línea limpia, sin esos huecos. */
+    background: #fff;
+}
+/* La fila de encabezados de columna (Hora, Audiencia/Causa, etc.) */
+table.hearings thead tr {
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+table.hearings th {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;  /* fuerza mayúsculas visualmente */
+    letter-spacing: 0.05em;
+}
+/* :first-child sobre un <th> = "el primer <th> de su fila" (la columna "Hora") */
+table.hearings th:first-child { padding-left: 1rem; width: 6rem; }
+/* :last-child sobre un <th> = "el último <th> de su fila" (la columna "Estado") */
+table.hearings th:last-child { padding-right: 1rem; text-align: right; width: 9rem; }
+
+table.hearings td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #f3f4f6; /* línea divisoria clarita entre filas */
+    vertical-align: top; /* el contenido de la celda se alinea arriba, no al centro */
+}
+/* tr:last-child → la ÚLTIMA fila de la tabla no necesita línea divisoria abajo */
+table.hearings tr:last-child td { border-bottom: none; }
+/* La primera celda de cada fila lleva un borde grueso a la izquierda,
+   que después se pinta de color según el estado (ver más abajo) */
+table.hearings td:first-child { padding-left: 1rem; border-left: 3px solid transparent; }
+table.hearings td:last-child { padding-right: 1rem; text-align: right; }
+
+/* ── Colores de fila según el ESTADO de la audiencia ── */
+
+/* Fila de una audiencia CONFIRMADA: fondo blanco normal */
+tr.row-confirmed { background: #fff; }
+tr.row-confirmed:hover { background: rgba(240,253,244,0.4); } /* verde clarito al pasar el mouse */
+/* La rayita izquierda de esta fila se pinta de verde */
+tr.row-confirmed td:first-child { border-left-color: #22c55e; }
+
+/* Fila de una audiencia PENDIENTE */
+tr.row-pending { background: #fff; }
+tr.row-pending:hover { background: rgba(255,251,235,0.4); } /* amarillo clarito al pasar el mouse */
+tr.row-pending td:first-child { border-left-color: #fbbf24; } /* rayita amarilla */
+
+/* Fila de una audiencia EN CONFLICTO: se destaca fuerte, con fondo rojizo */
+tr.row-conflict {
+    background: rgba(254,242,242,0.6);
+    box-shadow: inset 0 0 0 1px #fca5a5;
+    /* ↑ "inset" = la sombra se dibuja HACIA ADENTRO de la fila, en vez de
+         proyectarse hacia afuera. Aquí se usa como truco para simular un
+         borde rojo delgado alrededor de toda la fila. */
+}
+tr.row-conflict:hover { background: #fef2f2; }
+tr.row-conflict td:first-child { border-left-color: #ef4444; } /* rayita roja */
+
+/* ── Contenido dentro de las celdas ── */
+
+.cell-time { font-family: monospace; font-size: 0.875rem; font-weight: 500; color: #0b1d3e; }
+/* .cell-time.conflict → la hora, pero en la fila de conflicto: se pinta de rojo */
+.cell-time.conflict { color: #dc2626; }
+.cell-duration { font-family: monospace; font-size: 0.75rem; color: #9ca3af; margin-top: 0.125rem; }
+
+.cell-case { font-family: monospace; font-size: 0.75rem; font-weight: 500; color: #4a72b8; margin-bottom: 0.25rem; }
+.cell-case.conflict { color: #dc2626; }
+.cell-title { font-size: 0.875rem; font-weight: 600; line-height: 1.25; color: #0b1d3e; }
+.cell-title.conflict { color: #dc2626; }
+.cell-parties {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 0.125rem;
+    white-space: nowrap;     /* no deja partir el texto en 2 líneas */
+    overflow: hidden;        /* esconde lo que no entra */
+    text-overflow: ellipsis; /* pone "..." si el texto se corta */
+    max-width: 20rem;        /* ancho máximo antes de empezar a recortar */
+}
+
+/* Etiquetas de color para el tipo de caso (Civil, Penal, Laboral, Familia) */
+.type-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem; /* esquinas apenas redondeadas (no una píldora completa) */
+}
+/* Cada tipo tiene su propio color de fondo/texto, en un tono "pastel" */
+.type-civil    { background: #eff6ff; color: #1d4ed8; } /* azul */
+.type-penal    { background: #faf5ff; color: #7e22ce; } /* morado */
+.type-laboral  { background: #fff7ed; color: #c2410c; } /* naranja */
+.type-familia  { background: #fdf2f8; color: #be185d; } /* rosado */
+
+.cell-judge { font-size: 0.875rem; color: #374151; }
+.cell-courtroom { font-size: 0.75rem; color: #9ca3af; font-family: monospace; margin-top: 0.125rem; }
+
+/* La "píldora" con el estado (Confirmada / Pendiente / Conflicto) */
+.status-badge {
+    display: inline-flex; /* como flex, pero se comporta como texto en línea (no ocupa toda la fila) */
+    align-items: center;
+    gap: 0.375rem;         /* espacio entre el puntito y la palabra */
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px; /* forma de píldora */
+    border: 1px solid transparent; /* reserva espacio para un borde de color (definido abajo) */
+}
+/* El puntito pequeño DENTRO del badge de estado */
+.status-badge .status-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+}
+/* Colores según cada estado posible: */
+.status-confirmed { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+.status-confirmed .status-dot { background: #16a34a; }
+.status-pending { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.status-pending .status-dot { background: #f59e0b; }
+.status-conflict { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.status-conflict .status-dot { background: #dc2626; }
+
+/* El botón "Resolver →" que solo aparece en la fila de conflicto */
+.resolve-link {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    color: #dc2626;
+    text-decoration: underline;
+    text-underline-offset: 2px; /* separa un poco la línea de subrayado del texto */
+    font-weight: 500;
+    background: none; /* sin fondo, para que se vea como un link y no como un botón normal */
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Caja de alerta roja que explica el conflicto en detalle */
+.conflict-alert {
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: flex-start;
+    /* ↑ A diferencia de "center", esto alinea el ícono con la PARTE DE
+         ARRIBA del texto, no con el centro (se ve mejor cuando el texto
+         ocupa varias líneas). */
+    gap: 0.5rem;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 0.375rem;
+    padding: 0.625rem;
+}
+/* El ícono SVG (⚠) dentro de la alerta */
+.conflict-alert svg {
+    width: 1rem;
+    height: 1rem;
+    color: #dc2626;
+    /* ↑ El SVG usa fill="currentColor" en el HTML, eso significa que
+         toma ESTE color de aquí (el "color" del CSS) para pintarse. */
+    margin-top: 0.125rem;
+    flex-shrink: 0; /* que el ícono nunca se achique, aunque el texto de al lado sea largo */
+}
+.conflict-alert-title {
+    color: #b91c1c;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.125rem;
+}
+.conflict-alert-text {
+    color: #dc2626;
+    font-size: 0.75rem;
+    line-height: 1.5; /* más espacio entre líneas, para que se lea cómodo */
+}
+
+/* ─── Legend (leyenda de colores, al final de la página) ───────────────── */
+.legend {
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 0.25rem;
+    flex-wrap: wrap; /* si no cabe todo en una fila, pasa a la siguiente línea */
+}
+.legend-title {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+/* .legend-item .dot → el puntito de color, pero SOLO cuando está dentro
+   de un .legend-item (aquí se le pisa el tamaño definido más arriba,
+   haciéndolo un poco más chico: 0.5rem en vez de 0.625rem) */
+.legend-item .dot { width: 0.5rem; height: 0.5rem; }
+/* span.label → selector etiqueta+clase: un <span> que tenga class="label",
+   dentro de un .legend-item */
+.legend-item span.label { font-size: 0.75rem; color: #6b7280; }
+.legend-version {
+    font-size: 0.75rem;
+    color: #d1d5db;
+    margin-left: 0.5rem;
+}

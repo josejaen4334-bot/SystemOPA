@@ -1,0 +1,6 @@
+/* Solo Participantes */
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.person-head { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
+.avatar { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #eff6ff; color: #1d4ed8; display: grid; place-items: center; font-weight: 600; flex-shrink: 0; }
+.person p { margin: 0.2rem 0; font-size: 0.8rem; color: #6b7280; overflow-wrap: anywhere; }
+.person-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f3f4f6; margin-top: 0.75rem; padding-top: 0.5rem; }

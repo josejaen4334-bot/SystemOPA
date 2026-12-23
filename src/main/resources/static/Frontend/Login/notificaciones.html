@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificaciones — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <link rel="stylesheet" href="notificaciones.css">
+    <script src="comun.js" defer></script>
+    <script src="notificaciones.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="notificaciones"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Notificaciones</h1>
+                <p class="topbar-sub" id="subtitle"></p>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="btn" id="readAll">Marcar todas como leídas</button>
+                <button type="button" class="btn btn-primary" id="addBtn">+ Nuevo aviso</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="toolbar">
+                <select id="filter" aria-label="Filtrar avisos"><option value="">Todos</option><option value="unread">Sin leer</option><option value="ALERTA">Alertas</option></select>
+            </div>
+            <div id="notices"></div>
+        </div>
+    </main>
+</div>
+
+<!-- Formulario emergente -->
+<dialog class="modal" id="modal">
+    <form id="form" method="dialog">
+        <h2 id="modalTitle">Nuevo aviso</h2>
+        <div class="form-grid">
+        <label class="field">Título
+            <input name="titulo" type="text" required>
+        </label>
+        <label class="field">Tipo
+            <select name="tipo" required><option value="INFO">Información</option><option value="ALERTA">Alerta</option></select>
+        </label>
+        <label class="field">Mensaje
+            <textarea name="mensaje" rows="3" required maxlength="1000"></textarea>
+        </label>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="modal-actions">
+            <button type="button" class="btn" data-close>Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

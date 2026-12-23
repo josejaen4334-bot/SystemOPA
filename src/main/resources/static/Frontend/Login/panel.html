@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <link rel="stylesheet" href="panel.css">
+    <script src="comun.js" defer></script>
+    <script src="panel.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="panel"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Panel Principal</h1>
+                <p class="topbar-sub" id="subtitle">Resumen de la actividad del tribunal.</p>
+            </div>
+            <div class="topbar-actions">
+                <a class="btn" href="causas.html?nuevo=1">+ Nueva causa</a>
+                <a class="btn btn-primary" href="administradores.html?nuevo=1">+ Agendar audiencia</a>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="banner" id="conflictBanner" hidden></div>
+            <div class="stats" id="stats"></div>
+            <div class="columns">
+                <section class="card">
+                    <h2>Audiencias de esta semana</h2>
+                    <div class="chart" id="chart"></div>
+                </section>
+                <section class="card">
+                    <h2>Próximas audiencias</h2>
+                    <ul class="list" id="upcoming"></ul>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

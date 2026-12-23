@@ -1,0 +1,5 @@
+/* Solo Reportes */
+.bar-row { margin-bottom: 0.75rem; font-size: 0.8rem; }
+.bar-label { display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+.bar-track { height: 0.6rem; background: #f3f4f6; border-radius: 9999px; }
+.bar-fill { height: 100%; background: #2563eb; border-radius: 9999px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

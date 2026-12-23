@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salas de audiencia — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <script src="comun.js" defer></script>
+    <script src="salas.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="salas"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Salas de audiencia</h1>
+                <p class="topbar-sub" id="subtitle">Salas donde se celebran las audiencias. Una sala no puede tener dos audiencias a la misma hora.</p>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="btn btn-primary" id="addBtn">+ Nueva sala</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="card table-wrap">
+                <table class="data">
+                    <thead><tr><th>Código</th><th>Nombre</th><th>Tipo</th><th>Distrito</th><th>Capacidad</th><th>Audiencias hoy</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<dialog class="modal" id="modal">
+    <form id="form" method="dialog">
+        <h2 id="modalTitle">Nueva sala</h2>
+        <div class="form-grid">
+            <label class="field">Código
+                <input name="codigo" type="text" required maxlength="30" placeholder="SA-105">
+            </label>
+            <label class="field">Nombre
+                <input name="nombre" type="text" required maxlength="120">
+            </label>
+            <label class="field">Tipo de sala
+                <select name="tipo" required></select>
+            </label>
+            <label class="field">Distrito judicial
+                <select name="distritoJudicial"></select>
+            </label>
+            <label class="field">Sede
+                <input name="sede" type="text" maxlength="150">
+            </label>
+            <label class="field">Capacidad (personas)
+                <input name="capacidad" type="number" min="1" max="500">
+            </label>
+            <label class="check"><input type="checkbox" name="videoconferencia"> Tiene equipo de videoconferencia</label>
+            <label class="check"><input type="checkbox" name="activa"> Sala activa (se puede agendar)</label>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="modal-actions">
+            <button type="button" class="btn" data-close>Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

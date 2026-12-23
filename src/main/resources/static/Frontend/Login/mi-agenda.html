@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi agenda — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <script src="comun.js" defer></script>
+    <script src="mi-agenda.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="mi-agenda"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Mi agenda</h1>
+                <p class="topbar-sub" id="subtitle">Las audiencias en las que usted figura.</p>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="btn" id="prevWeek">← Anterior</button>
+                <button type="button" class="btn" id="today">Esta semana</button>
+                <button type="button" class="btn" id="nextWeek">Siguiente →</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="validation ok" id="cruceBanner" hidden></div>
+            <div id="days"></div>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

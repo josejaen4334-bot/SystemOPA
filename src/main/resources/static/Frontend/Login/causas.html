@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Causas Activas — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <link rel="stylesheet" href="causas.css">
+    <script src="comun.js" defer></script>
+    <script src="causas.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="causas"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Causas Activas</h1>
+                <p class="topbar-sub" id="subtitle">Expedientes del tribunal.</p>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="btn" id="exportBtn">Exportar CSV</button>
+                <button type="button" class="btn btn-primary" id="addBtn">+ Nueva causa</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="toolbar">
+                <input type="search" id="search" placeholder="Buscar expediente, partes, delito o imputado…" aria-label="Buscar causa">
+                <select id="stageFilter" aria-label="Etapa"><option value="">Todas las etapas</option></select>
+                <select id="stateFilter" aria-label="Estado"><option value="">Todos los estados</option><option value="ACTIVA" selected>Activas</option><option value="EN_ESPERA">En espera</option><option value="CERRADA">Cerradas</option></select>
+            </div>
+            <div class="card table-wrap">
+                <table class="data">
+                    <thead><tr><th>Expediente</th><th>Partes / delito</th><th>Etapa</th><th>Fiscal y defensor</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Formulario emergente -->
+<dialog class="modal wide" id="modal">
+    <form id="form" method="dialog">
+        <h2 id="modalTitle">Nueva causa</h2>
+        <div class="form-grid">
+        <label class="field">Número de expediente
+            <input name="numero" type="text" required placeholder="2026-0001234" maxlength="40">
+        </label>
+        <label class="field">Estado
+            <select name="estado" required><option value="ACTIVA">Activa</option><option value="EN_ESPERA">En espera</option><option value="CERRADA">Cerrada</option></select>
+        </label>
+        <label class="field span-all">Partes / título
+            <input name="titulo" type="text" required placeholder="Ministerio Público vs. Apellido, N.">
+        </label>
+        <label class="field">Delito
+            <input name="delito" type="text" placeholder="Homicidio doloso, robo agravado…">
+        </label>
+        <label class="field">Etapa del proceso
+            <select name="etapa"></select>
+        </label>
+        <label class="field">Distrito judicial
+            <select name="distritoJudicial"></select>
+        </label>
+        <label class="field">Imputado
+            <input name="imputado" type="text">
+        </label>
+        <label class="field">Víctima
+            <input name="victima" type="text">
+        </label>
+        <label class="check"><input type="checkbox" name="imputadoDetenido"> Imputado detenido (requiere agente de seguridad en las audiencias)</label>
+        <label class="field">Fiscal a cargo
+            <select name="fiscalCedula"></select>
+        </label>
+        <label class="field">Defensor
+            <select name="defensorCedula"></select>
+        </label>
+        </div>
+        <p class="hint">Materia: Penal (Sistema Penal Acusatorio). Los jueces se asignan por audiencia, según su competencia, no por causa.</p>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="modal-actions">
+            <button type="button" class="btn" data-close>Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

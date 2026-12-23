@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auxiliares judiciales — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <script src="comun.js" defer></script>
+    <script src="auxiliares.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="auxiliares"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Auxiliares judiciales</h1>
+                <p class="topbar-sub" id="subtitle">Cargos de la Oficina Judicial del SPA, sus funciones y quiénes los ocupan.</p>
+            </div>
+            <div class="topbar-actions">
+                <a class="btn btn-primary" id="addAux" href="participantes.html?nuevo=AUXILIAR" hidden>+ Agregar auxiliar</a>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="toolbar">
+                <input type="search" id="search" placeholder="Buscar auxiliar o cargo…" aria-label="Buscar auxiliar">
+                <select id="districtFilter" aria-label="Distrito judicial"><option value="">Todos los distritos</option></select>
+                <select id="kindFilter" aria-label="Tipo de cargo"><option value="">Todos los cargos</option><option value="SI">Asisten a audiencias</option><option value="NO">Solo gestión de la oficina</option></select>
+                <label class="check"><input type="checkbox" id="onlyActive" checked> Solo activos</label>
+            </div>
+            <p class="hint">Solo los cargos marcados «Asiste a audiencias» se pueden asignar a una audiencia. Toda audiencia necesita un Auxiliar de Sala (en las comarcas, un Oficial Mayor o Escribiente).</p>
+            <div class="catalog" id="catalog"></div>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jueces y Tribunales — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <script src="comun.js" defer></script>
+    <script src="jueces.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="jueces"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Jueces y Tribunales</h1>
+                <p class="topbar-sub" id="subtitle">Tipos de juez del Sistema Penal Acusatorio y el personal de cada tipo.</p>
+            </div>
+            <div class="topbar-actions">
+                <a class="btn btn-primary" id="addJuez" href="participantes.html?nuevo=JUEZ" hidden>+ Agregar juez</a>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="toolbar">
+                <input type="search" id="search" placeholder="Buscar juez…" aria-label="Buscar juez">
+                <select id="districtFilter" aria-label="Distrito judicial"><option value="">Todos los distritos</option></select>
+                <label class="check"><input type="checkbox" id="onlyActive" checked> Solo activos</label>
+            </div>
+            <div class="catalog" id="catalog"></div>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <link rel="stylesheet" href="configuracion.css">
+    <script src="comun.js" defer></script>
+    <script src="configuracion.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="configuracion"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Configuración</h1>
+                <p class="topbar-sub" id="subtitle">Preferencias y seguridad de su cuenta.</p>
+            </div>
+            <div class="topbar-actions">
+
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="columns">
+                <section class="card">
+                    <h2>Preferencias</h2>
+                    <p class="hint">Se guardan en este navegador.</p>
+                    <form id="prefsForm">
+        <label class="field">Duración por defecto (minutos)
+            <input name="duracion" type="number" required min="15" max="480" step="5">
+        </label>
+        <label class="field">Sala por defecto
+            <input name="sala" type="text">
+        </label>
+                        <label class="check"><input type="checkbox" name="finDeSemana"> Mostrar sábado y domingo en la agenda</label>
+                        <label class="check"><input type="checkbox" name="contador"> Mostrar contador de avisos en el menú</label>
+                        <label class="check"><input type="checkbox" name="compacta"> Tablas compactas</label>
+                        <div class="modal-actions">
+                            <button type="button" class="btn" id="resetPrefs">Restablecer</button>
+                            <button type="submit" class="btn btn-primary">Guardar preferencias</button>
+                        </div>
+                    </form>
+                </section>
+                <section class="card">
+                    <h2>Cambiar contraseña</h2>
+                    <p class="hint">Mínimo 8 caracteres.</p>
+                    <form id="passwordForm">
+        <label class="field">Contraseña actual
+            <input name="actual" type="password" required autocomplete="current-password">
+        </label>
+        <label class="field">Contraseña nueva
+            <input name="nueva" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+        </label>
+        <label class="field">Repetir contraseña nueva
+            <input name="repetir" type="password" required autocomplete="new-password">
+        </label>
+                        <p class="form-error" id="formError" role="alert"></p>
+                        <div class="modal-actions">
+                            <button type="submit" class="btn btn-primary">Cambiar contraseña</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

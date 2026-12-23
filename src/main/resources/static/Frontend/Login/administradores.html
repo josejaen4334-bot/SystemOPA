@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Semanal — Agenda Judicial</title>
+    <link rel="stylesheet" href="administradores.css">
+    <link rel="stylesheet" href="comun.css">
+    <script src="comun.js" defer></script>
+    <script src="administradores.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar" data-activa="agenda"></aside>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Agenda Semanal</h1>
+                <p class="topbar-sub" id="subtitle"></p>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="btn" id="prevWeek">← Semana anterior</button>
+                <button type="button" class="btn" id="today">Hoy</button>
+                <button type="button" class="btn" id="nextWeek">Semana siguiente →</button>
+                <button type="button" class="btn btn-primary" id="addBtn">+ Agendar audiencia</button>
+            </div>
+        </header>
+
+        <!-- Resumen de la semana -->
+        <div class="summary">
+            <div class="summary-row" id="summary"></div>
+        </div>
+
+        <div class="content">
+            <div class="toolbar">
+                <input type="search" id="search" placeholder="Buscar expediente, tipo, juez o sala…" aria-label="Buscar audiencia">
+                <select id="personFilter" aria-label="Agenda de una persona"><option value="">Todas las personas</option></select>
+                <select id="roomFilter" aria-label="Sala"><option value="">Todas las salas</option></select>
+                <label class="check"><input type="checkbox" id="onlyPending"> Solo pendientes y conflictos</label>
+            </div>
+            <!-- El JavaScript dibuja aquí un bloque por cada día -->
+            <div id="days"></div>
+            <div class="legend">
+                <span class="legend-title">Leyenda:</span>
+                <div class="legend-item"><span class="dot dot-green"></span><span class="label">Confirmada</span></div>
+                <div class="legend-item"><span class="dot dot-amber"></span><span class="label">Pendiente</span></div>
+                <div class="legend-item"><span class="dot dot-red"></span><span class="label">Conflicto</span></div>
+                <span class="legend-version">Anti-Choques: sala, juez, auxiliar, fiscal y defensor — activo</span>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Formulario de audiencia -->
+<dialog class="modal wide" id="modal">
+    <form id="form" method="dialog" novalidate>
+        <h2 id="modalTitle">Agendar audiencia</h2>
+        <div class="form-grid">
+            <label class="field span-all">Expediente
+                <select name="causa" required></select>
+            </label>
+            <label class="field span-all">Tipo de audiencia
+                <select name="tipo" required></select>
+            </label>
+            <label class="field">Fecha
+                <input name="fecha" type="date" required>
+            </label>
+            <label class="field">Hora
+                <input name="hora" type="time" required>
+            </label>
+            <label class="field">Duración (minutos)
+                <input name="duracion" type="number" required min="10" max="600" step="5">
+            </label>
+            <label class="field">Sala
+                <select name="salaId" required></select>
+            </label>
+        </div>
+        <p class="hint" id="tipoAyuda"></p>
+
+        <fieldset class="field-group"><legend id="juecesTitulo">Juez</legend>
+            <div class="form-grid" id="juecesBox"></div>
+        </fieldset>
+        <fieldset class="field-group"><legend>Auxiliares (se necesita al menos un Auxiliar de Sala)</legend>
+            <div class="check-list" id="auxBox"></div>
+        </fieldset>
+        <div class="form-grid">
+            <label class="field">Fiscal
+                <select name="fiscalCedula"></select>
+            </label>
+            <label class="field">Defensor
+                <select name="defensorCedula"></select>
+            </label>
+            <label class="field">Estado
+                <select name="estado"><option value="PENDIENTE">Pendiente</option><option value="CONFIRMADA">Confirmada</option></select>
+            </label>
+            <label class="field">Fecha de solicitud (para el plazo legal)
+                <input name="fechaSolicitud" type="date">
+            </label>
+            <label class="check span-all"><input type="checkbox" name="requiereInterprete"> Requiere intérprete (idioma o lengua de señas)</label>
+            <label class="field span-all">Observaciones
+                <textarea name="observaciones" rows="2" maxlength="1000"></textarea>
+            </label>
+        </div>
+
+        <div class="inline-actions">
+            <button type="button" class="btn" id="suggestBtn">✨ Sugerir asignación equilibrada</button>
+            <span class="hint" id="suggestHint"></span>
+        </div>
+        <div class="validation" id="validation" role="status" aria-live="polite">Complete fecha y hora para validar.</div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="modal-actions">
+            <button type="button" class="btn" data-close>Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Suspender o cancelar -->
+<dialog class="modal" id="estadoModal">
+    <form id="estadoForm" method="dialog">
+        <h2 id="estadoTitulo">Suspender audiencia</h2>
+        <label class="field">Motivo
+            <select name="motivo" required></select>
+        </label>
+        <label class="field">Observaciones
+            <textarea name="observaciones" rows="2" maxlength="1000"></textarea>
+        </label>
+        <p class="form-error" id="estadoError" role="alert"></p>
+        <div class="modal-actions">
+            <button type="button" class="btn" data-close-estado>Volver</button>
+            <button type="submit" class="btn btn-primary">Confirmar</button>
+        </div>
+    </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

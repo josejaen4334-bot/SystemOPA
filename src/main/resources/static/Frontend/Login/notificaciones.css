@@ -1,0 +1,7 @@
+/* Solo Notificaciones */
+.notice { margin-bottom: 0.75rem; border-left: 4px solid #2563eb; }
+.notice.alert { border-left-color: #dc2626; }
+.notice.read { opacity: 0.6; border-left-color: #d1d5db; }
+.notice h2 { margin-bottom: 0.35rem; }
+.notice p { margin: 0.25rem 0; font-size: 0.875rem; }
+.notice small { color: #6b7280; }
