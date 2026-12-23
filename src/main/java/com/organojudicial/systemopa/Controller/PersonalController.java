@@ -45,6 +45,7 @@ public class PersonalController {
         this.bitacora = bitacora;
     }
 
+    // todo el personal
     @GetMapping
     public List<Personal> listar() {
         return personalRepository.findAll();
@@ -56,12 +57,14 @@ public class PersonalController {
         return usuarios.findAll().stream().map(Usuario::getCedula).sorted().toList();
     }
 
+    // busca por cédula
     @GetMapping("/{cedula}")
     public Personal obtener(@PathVariable("cedula") String cedula) {
         return personalRepository.findById(cedula)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Personal no encontrado"));
     }
 
+    // guarda la persona, la cuenta de acceso se crea aparte
     @PostMapping
     public ResponseEntity<Personal> crear(@Valid @RequestBody Personal personal, Authentication auth) {
         personal.setCedula(personal.getCedula().trim());
@@ -83,6 +86,7 @@ public class PersonalController {
         return ResponseEntity.status(HttpStatus.CREATED).body(g);
     }
 
+    // edita datos, no toca la contraseña
     @PutMapping("/{cedula}")
     public Personal actualizar(@PathVariable("cedula") String cedula,
                                @Valid @RequestBody Personal personal,

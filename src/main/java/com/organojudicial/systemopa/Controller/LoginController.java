@@ -50,6 +50,7 @@ public class LoginController {
         this.bitacora = bitacora;
     }
 
+    // valida credenciales y abre la sesión
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody(required = false) LoginRequest body,
                                    HttpServletRequest request,
@@ -90,6 +91,7 @@ public class LoginController {
     }
 
     /** Devuelve quién tiene la sesión iniciada (401 si nadie). */
+    // datos del usuario con sesión abierta
     @GetMapping("/me")
     public PerfilResponse me(Authentication authentication) {
         return perfil(authentication.getName());

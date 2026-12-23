@@ -10,6 +10,7 @@ import java.util.Map;
 @RestController
 public class CatalogoController {
 
+    // tipos de audiencia, jueces, auxiliares, etc.
     @GetMapping("/api/catalogos")
     public Map<String, Object> catalogos() {
         return Catalogos.json();

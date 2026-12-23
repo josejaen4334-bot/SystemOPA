@@ -29,6 +29,7 @@ public class SalaController {
         this.bitacora = bitacora;
     }
 
+    // ?activas=true para el selector de la agenda
     @GetMapping
     public List<Sala> listar(@RequestParam(name = "activas", defaultValue = "false") boolean soloActivas) {
         return salas.findAll().stream()
@@ -37,6 +38,7 @@ public class SalaController {
                 .toList();
     }
 
+    // valida y normaliza el código antes de guardar
     @PostMapping
     public ResponseEntity<Object> crear(@RequestBody Sala sala) {
         String error = normalizar(sala);
@@ -50,6 +52,7 @@ public class SalaController {
         return ResponseEntity.status(201).body(g);
     }
 
+    // edita datos de la sala
     @PutMapping("/{id}")
     public ResponseEntity<Object> actualizar(@PathVariable("id") Long id, @RequestBody Sala sala) {
         Sala actual = salas.findById(id).orElse(null);
@@ -74,6 +77,7 @@ public class SalaController {
         return ResponseEntity.ok(g);
     }
 
+    // no se borra si tiene audiencias
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> eliminar(@PathVariable("id") Long id) {
         Sala sala = salas.findById(id).orElse(null);

@@ -20,6 +20,7 @@ public class BitacoraController {
         this.bitacora = bitacora;
     }
 
+    // últimos movimientos, tope de 1000
     @GetMapping("/api/bitacora")
     public List<Bitacora> listar(@RequestParam(name = "limite", defaultValue = "200") int limite) {
         int n = Math.max(1, Math.min(limite, 1000));

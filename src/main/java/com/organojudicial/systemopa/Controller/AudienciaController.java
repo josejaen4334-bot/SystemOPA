@@ -22,6 +22,7 @@ public class AudienciaController {
         this.servicio = servicio;
     }
 
+    // filtros opcionales: fechas, persona, sala y causa
     @GetMapping
     public List<AudienciaDTO> listar(@RequestParam(name = "desde", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
                                      @RequestParam(name = "hasta", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
@@ -31,28 +32,33 @@ public class AudienciaController {
         return servicio.listar(desde, hasta, persona, sala, causa);
     }
 
+    // una audiencia por id
     @GetMapping("/{id}")
     public AudienciaDTO obtener(@PathVariable("id") Long id) {
         return servicio.obtener(id);
     }
 
+    // los errores bloquean; las advertencias se aceptan con ?confirmar=true
     @PostMapping
     public ResponseEntity<AudienciaDTO> crear(@RequestBody AudienciaRequest cuerpo,
                                               @RequestParam(name = "confirmar", defaultValue = "false") boolean confirmar) {
         return ResponseEntity.status(201).body(servicio.crear(cuerpo, confirmar));
     }
 
+    // misma lógica que crear pero ignorando la propia audiencia
     @PutMapping("/{id}")
     public AudienciaDTO actualizar(@PathVariable("id") Long id, @RequestBody AudienciaRequest cuerpo,
                                    @RequestParam(name = "confirmar", defaultValue = "false") boolean confirmar) {
         return servicio.actualizar(id, cuerpo, confirmar);
     }
 
+    // confirmar, suspender, cancelar, realizar...
     @PutMapping("/{id}/estado")
     public AudienciaDTO estado(@PathVariable("id") Long id, @RequestBody EstadoRequest cuerpo) {
         return servicio.cambiarEstado(id, cuerpo);
     }
 
+    // solo pendientes o canceladas (lo valida el servicio)
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable("id") Long id) {
         servicio.eliminar(id);
@@ -60,6 +66,7 @@ public class AudienciaController {
     }
 
     /** Solo valida: nunca guarda. Devuelve 200 con los errores y advertencias. */
+    // solo revisa choques, no guarda nada
     @PostMapping("/validar")
     public ValidacionDTO validar(@RequestBody AudienciaRequest cuerpo,
                                  @RequestParam(name = "excluir", required = false) Long excluir) {
@@ -69,11 +76,13 @@ public class AudienciaController {
         return new ValidacionDTO(mensaje, r.valido(), !r.errores().isEmpty(), r.errores(), r.advertencias());
     }
 
+    // quién está libre en ese horario
     @PostMapping("/disponibilidad")
     public DisponibilidadDTO disponibilidad(@RequestBody DisponibilidadRequest cuerpo) {
         return servicio.disponibilidad(cuerpo);
     }
 
+    // busca el próximo hueco libre
     @PostMapping("/sugerir")
     public SugerenciaDTO sugerir(@RequestBody DisponibilidadRequest cuerpo) {
         return servicio.sugerir(cuerpo);

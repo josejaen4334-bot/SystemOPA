@@ -37,11 +37,13 @@ public class CausaController {
         this.bitacora = bitacora;
     }
 
+    // por ahora trae todas, si crecen mucho toca paginar
     @GetMapping
     public List<Causa> listar() {
         return causas.findAll();
     }
 
+    // el número de expediente no se puede repetir
     @PostMapping
     public ResponseEntity<Object> crear(@Valid @RequestBody Causa causa, BindingResult errores) {
         if (errores.hasErrors()) return Respuestas.invalido(errores);
@@ -60,6 +62,7 @@ public class CausaController {
         return ResponseEntity.status(201).body(g);
     }
 
+    // el número de expediente no se cambia; no deja cerrarla con audiencias por celebrarse
     @PutMapping("/{id}")
     public ResponseEntity<Object> actualizar(@PathVariable("id") Long id,
                                              @Valid @RequestBody Causa causa, BindingResult errores) {
@@ -84,6 +87,7 @@ public class CausaController {
         return ResponseEntity.ok(g);
     }
 
+    // no deja borrar si ya tiene audiencias
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> eliminar(@PathVariable("id") Long id) {
         Causa causa = causas.findById(id).orElse(null);

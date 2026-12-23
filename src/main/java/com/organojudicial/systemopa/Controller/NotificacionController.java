@@ -21,6 +21,7 @@ public class NotificacionController {
         this.notificaciones = notificaciones;
     }
 
+    // las más recientes primero
     @GetMapping
     public List<Notificacion> listar() {
         return notificaciones.findAll().stream()
@@ -28,6 +29,7 @@ public class NotificacionController {
                 .toList();
     }
 
+    // aviso manual
     @PostMapping
     public ResponseEntity<Object> crear(@Valid @RequestBody Notificacion aviso, BindingResult errores) {
         if (errores.hasErrors()) return Respuestas.invalido(errores);
@@ -37,6 +39,7 @@ public class NotificacionController {
         return ResponseEntity.status(201).body(notificaciones.save(aviso));
     }
 
+    // marca un aviso como leído
     @PutMapping("/{id}/leida")
     public ResponseEntity<Object> marcarLeida(@PathVariable("id") Long id) {
         Notificacion aviso = notificaciones.findById(id).orElse(null);
@@ -45,6 +48,7 @@ public class NotificacionController {
         return ResponseEntity.ok(notificaciones.save(aviso));
     }
 
+    // botón de "marcar todas"
     @PutMapping("/leidas")
     public ResponseEntity<Object> marcarTodas() {
         List<Notificacion> todas = notificaciones.findAll();
@@ -53,6 +57,7 @@ public class NotificacionController {
         return ResponseEntity.noContent().build();
     }
 
+    // quita un aviso
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> eliminar(@PathVariable("id") Long id) {
         if (!notificaciones.existsById(id)) return Respuestas.error(404, "Aviso no encontrado.");

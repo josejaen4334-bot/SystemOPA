@@ -26,6 +26,7 @@ public class CuentaController {
         this.bitacora = bitacora;
     }
 
+    // cambio de contraseña propio
     @PutMapping("/password")
     public ResponseEntity<Object> cambiar(@RequestBody Map<String, String> datos, Authentication auth) {
         Usuario usuario = usuarios.findByCedula(auth.getName()).orElse(null);

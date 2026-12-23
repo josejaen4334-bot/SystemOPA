@@ -21,6 +21,7 @@ public class DirectorioController {
         this.personal = personal;
     }
 
+    // lista liviana de personas para los selectores
     @GetMapping("/api/directorio")
     public List<DirectorioDTO> directorio(@RequestParam(name = "rol", required = false) String rol,
                                           @RequestParam(name = "tipo", required = false) String tipo,

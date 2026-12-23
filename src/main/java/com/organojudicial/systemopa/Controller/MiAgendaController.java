@@ -22,6 +22,7 @@ public class MiAgendaController {
         this.servicio = servicio;
     }
 
+    // solo las audiencias donde participa el usuario
     @GetMapping("/api/mi-agenda")
     public List<AudienciaDTO> miAgenda(@RequestParam(name = "desde", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
                                        @RequestParam(name = "hasta", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
