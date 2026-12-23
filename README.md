@@ -24,6 +24,23 @@ Aplicación web para **programar y controlar las audiencias** del Sistema Penal 
 - **Adaptable**: funciona en celular, tableta y computadora, y se puede añadir a la pantalla de inicio.
 - Más de 300 personas, 25 salas, 67 causas y ~690 audiencias de **datos de demostración** que se cargan solos en una base vacía.
 
+## Cómo funciona
+El programa tiene tres piezas que se hablan entre sí. El **navegador** muestra las páginas (agenda, causas, salas) y manda cada acción al servidor, por ejemplo "agenda esta audiencia el martes a las 9:00". El **servidor**, hecho con Spring Boot, recibe el pedido y revisa las reglas. La **base de datos** MySQL guarda todo.
+
+```mermaid
+flowchart LR
+    A[Navegador<br/>HTML, CSS y JS] -->|pedido HTTP| B[Controller]
+    B --> C[Service<br/>ValidadorAgenda]
+    C -->|sin choques| D[Repository]
+    D --> E[(MySQL<br/>OPADATABASE)]
+    C -.->|hay choque| F[Respuesta con el error]
+    F -.-> A
+```
+
+El paso importante es el validador. Cuando alguien agenda una audiencia, busca otras en el mismo día y revisa si comparten sala, juez, auxiliar, fiscal o defensor en horas que se pisan. Si encuentra un choque, no guarda nada y le explica al usuario cuál es. Si solo hay advertencias (por ejemplo, un feriado o un horario fuera de lo normal), deja continuar con una confirmación.
+
+El código del servidor está en `src/main/java`, separado en capas: los controladores reciben los pedidos, los servicios tienen la lógica, los repositorios hablan con la base de datos y los modelos describen cada tabla. Las páginas web están en `src/main/resources/static/Frontend/Login` y las sirve el mismo servidor, así que no hay que instalar nada más para verlas.
+
 ## Tecnologías
 | Parte | Tecnología |
 |---|---|
@@ -40,6 +57,9 @@ git clone https://github.com/josejaen4334-bot/SystemOPA.git
 cd SystemOPA
 ```
 **Opción B: sin Git**: en esta página pulsa el botón verde **Code → Download ZIP**, descomprímelo en una carpeta y entra en ella (la que contiene `build.gradle`).
+
+### Dónde queda el proyecto después de descargarlo
+Con `git clone`, la carpeta `SystemOPA` se crea en el lugar donde tengas abierta la terminal. Con *Download ZIP*, el archivo llega a tu carpeta de Descargas y lo descomprimes donde prefieras. En los dos casos, la carpeta correcta es la que tiene adentro el archivo `build.gradle`. Esa es la que se abre en IntelliJ o la desde donde se ejecuta el programa. Si descomprimes encima de una versión vieja del proyecto, pueden mezclarse archivos y aparecer errores raros, así que usa siempre una carpeta vacía.
 
 ## Qué necesitas instalado
 1. **JDK 21** (por ejemplo Temurin 21).
@@ -60,6 +80,21 @@ cd SystemOPA
 3. **Abre** http://localhost:8080 en el navegador.
 
 La primera vez, los datos de demostración se cargan automáticamente (solo si la base está vacía).
+
+### Qué pasa la primera vez
+Como la base está vacía, el programa carga solo los datos de ejemplo: más de 300 personas (jueces, auxiliares, fiscales, defensores), 25 salas, 67 causas y unas 690 audiencias repartidas en siete semanas, sin choques. Son inventados y sirven para que la agenda no se vea vacía y puedas probar el validador. Si ya tenías datos viejos y quieres empezar de cero, ejecuta `sql/2-reiniciar-tablas.sql` (borra las tablas y se vuelven a crear al arrancar).
+
+### Problemas comunes
+| Mensaje o síntoma | Causa probable y solución |
+|---|---|
+| `Access denied for user 'root'` | La clave de MySQL no coincide con `DB_PASSWORD`. |
+| `Communications link failure` | MySQL no está encendido o no usa el puerto 3306. |
+| `Port 8080 was already in use` | Otro programa usa ese puerto. Define `SERVER_PORT=8081` y abre `http://localhost:8081`. |
+| Errores de compilación como `package ... does not exist` | Mezclaste archivos de una versión vieja. Borra la carpeta y descomprime de nuevo en una vacía. |
+| `Unsupported class file major version` | Estás usando un Java distinto al 21. Revisa con `java -version`. |
+| «Cuenta bloqueada» al entrar | Fallaste 5 veces. Espera 15 minutos o reinicia la aplicación. |
+
+Si el error es otro, copia el texto completo de la consola y ábrelo como *Issue* en el repositorio.
 
 ### Cuentas de demostración
 | Rol | Cédula | Clave |
@@ -86,6 +121,8 @@ Son claves de prueba. **No las uses en un servidor público.**
 - **Fuera de casa**: necesita estar alojado en un servidor con HTTPS. Mira `docs/DESPLIEGUE-AZURE.md`, `docs/DESPLIEGUE-ORACLE.md` y el `docker-compose.yml`.
 
 ## Estructura del proyecto
+Cada carpeta tiene un propósito. `sql/` guarda scripts de MySQL, `docs/` la documentación, `Dockerfile` y `docker-compose.yml` sirven para empaquetarlo y subirlo a un servidor, e `iniciar.bat` / `iniciar.sh` son atajos para arrancarlo.
+
 ```
 SystemOPA/
 ├── src/main/java/.../systemopa/
